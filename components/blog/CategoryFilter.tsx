@@ -48,7 +48,7 @@ export function CategoryFilter({ categories, totalPosts }: CategoryFilterProps) 
           aria-pressed={button.active}
           style={button.active ? button.color : undefined}
           className={cn(
-            "flex shrink-0 items-center gap-2 px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors",
+            "relative flex shrink-0 items-center gap-2 px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors",
             button.active
               ? "bg-primary text-white"
               : "bg-surface hover:bg-border text-textMuted hover:text-textPrimary"
