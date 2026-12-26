@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from 'react'
+import { useClient, useCurrentUser } from 'sanity'
+import { createPreviewSecret } from '@sanity/preview-url-secret/create-secret'
 
 export interface IframePreviewProps {
   document: {
@@ -15,7 +17,12 @@ export default function IframePreview({ document }: IframePreviewProps) {
   const slug = displayed.slug?.current
   const type = displayed._type
 
+  const client = useClient({ apiVersion: '2024-01-01' })
+  const userId = useCurrentUser()?.id
+
   const [previewUrl, setPreviewUrl] = useState<string>('')
+  const [error, setError] = useState<string>('')
+  const [reloadCount, setReloadCount] = useState(0)
 
   useEffect(() => {
     if (!slug) return
@@ -31,15 +38,38 @@ export default function IframePreview({ document }: IframePreviewProps) {
       }
     }
 
-    const secret = 'preview-secret-123' // Fallback preview secret matching route.ts
-    const url = `${baseUrl}/api/draft/preview?secret=${secret}&slug=${slug}&type=${type}`
-    setPreviewUrl(url)
-  }, [slug, type])
+    // A secret that expires after an hour, stored in Sanity as the signed-in editor and
+    // checked by /api/draft/preview on the server. Nothing secret is in this bundle.
+    let cancelled = false
+    setError('')
+    createPreviewSecret(client as any, 'studio-preview-tab', window.location.href, userId)
+      .then(({ secret }) => {
+        if (cancelled) return
+        const params = new URLSearchParams({ 'sanity-preview-secret': secret, slug, type })
+        setPreviewUrl(`${baseUrl}/api/draft/preview?${params}`)
+      })
+      .catch((err) => {
+        console.error('Could not create a preview secret', err)
+        if (!cancelled) setError('Could not start the preview. Your account needs edit access to this project.')
+      })
+
+    return () => {
+      cancelled = true
+    }
+  }, [client, userId, slug, type, reloadCount])
 
   if (!slug) {
     return (
       <div style={{ padding: '2rem', textAlign: 'center', fontFamily: 'sans-serif', color: '#666' }}>
         <h3>Please enter a title and generate a slug first to see the preview.</h3>
+      </div>
+    )
+  }
+
+  if (error) {
+    return (
+      <div style={{ padding: '2rem', textAlign: 'center', fontFamily: 'sans-serif', color: '#666' }}>
+        <h3>{error}</h3>
       </div>
     )
   }
@@ -68,16 +98,13 @@ export default function IframePreview({ document }: IframePreviewProps) {
         }}
       >
         <span>
-          Preview URL:{' '}
+          Preview:{' '}
           <code style={{ background: '#e4e4e7', padding: '0.2rem 0.4rem', borderRadius: '4px', wordBreak: 'break-all' }}>
-            {previewUrl}
+            {type === 'post' ? `/blog/${slug}` : `/projects/${slug}`}
           </code>
         </span>
         <button
-          onClick={() => {
-            const iframe = window.document.getElementById('preview-iframe') as HTMLIFrameElement
-            if (iframe) iframe.src = iframe.src
-          }}
+          onClick={() => setReloadCount((count) => count + 1)}
           style={{
             padding: '0.3rem 0.75rem',
             background: '#ffffff',
@@ -94,7 +121,7 @@ export default function IframePreview({ document }: IframePreviewProps) {
         </button>
       </div>
       <iframe
-        id="preview-iframe"
+        key={previewUrl}
         src={previewUrl}
         style={{ width: '100%', height: '100%', border: 'none', background: '#ffffff' }}
         title="Live Preview"
