@@ -1,11 +1,11 @@
 import { Metadata } from "next";
 import { Suspense } from "react";
 import { client } from "@/sanity/lib/client";
-import { SanityPost, SanitySiteConfig } from "@/lib/types";
+import { SanityBlogCategory, SanityPost, SanitySiteConfig } from "@/lib/types";
 import { BlogSearch } from "@/components/blog/BlogSearch";
 import { CategoryFilter } from "@/components/blog/CategoryFilter";
 import { BlogList } from "@/components/blog/BlogList";
-import { getSiteConfig } from "@/sanity/lib/queries";
+import { getBlogCategories, getSiteConfig } from "@/sanity/lib/queries";
 
 export const metadata: Metadata = {
   title: "DevOps & Cloud Blog | Rabin Mishra",
@@ -14,12 +14,13 @@ export const metadata: Metadata = {
 
 const getAllPostsQuery = `*[_type == "post"] | order(publishedAt desc) {
   "id": _id, title, "slug": slug.current, excerpt, publishedAt, readTime, coverImage, tags,
-  category->{title, slug, color}
+  category->{title, "slug": slug.current, color}
 }`;
 
 export default async function BlogPage() {
-  const [posts, config] = await Promise.all([
+  const [posts, categories, config] = await Promise.all([
     client.fetch<SanityPost[]>(getAllPostsQuery),
+    client.fetch<SanityBlogCategory[]>(getBlogCategories),
     client.fetch<SanitySiteConfig | null>(getSiteConfig),
   ]);
 
@@ -64,7 +65,7 @@ export default async function BlogPage() {
       <div className="mx-auto max-w-[1500px] px-4 py-12 md:px-8">
         <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <Suspense fallback={<div className="h-10 w-full md:w-96 bg-surface animate-pulse rounded-full" />}>
-            <CategoryFilter />
+            <CategoryFilter categories={categories} totalPosts={posts.length} />
           </Suspense>
           <Suspense fallback={<div className="h-10 w-full max-w-sm bg-surface animate-pulse rounded-full" />}>
             <BlogSearch />
@@ -72,7 +73,7 @@ export default async function BlogPage() {
         </div>
 
         <Suspense fallback={<div className="py-20 text-center animate-pulse">Loading posts...</div>}>
-          <BlogList posts={posts} />
+          <BlogList posts={posts} categories={categories} />
         </Suspense>
       </div>
     </div>

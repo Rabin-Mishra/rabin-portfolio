@@ -2,10 +2,16 @@
 
 import { useSearchParams } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { SanityPost } from "@/lib/types";
+import { matchesCategory } from "@/lib/categories";
+import { SanityBlogCategory, SanityPost } from "@/lib/types";
 import { BlogCard } from "./BlogCard";
 
-export function BlogList({ posts }: { posts: SanityPost[] }) {
+interface BlogListProps {
+  posts: SanityPost[];
+  categories: SanityBlogCategory[];
+}
+
+export function BlogList({ posts, categories }: BlogListProps) {
   const searchParams = useSearchParams();
   const query = searchParams.get("q")?.toLowerCase() || "";
   const category = searchParams.get("category") || "All";
@@ -19,22 +25,33 @@ export function BlogList({ posts }: { posts: SanityPost[] }) {
       post.tags?.some(tag => tag.toLowerCase().includes(query));
 
     // Category match
-    const matchesCategory = 
-      category === "All" || 
-      post.category?.title?.toLowerCase() === category.toLowerCase();
+    const inCategory = category === "All" || matchesCategory(post.category, category);
 
-    return matchesQuery && matchesCategory;
+    return matchesQuery && inCategory;
   });
+
+  const description =
+    category === "All"
+      ? undefined
+      : categories.find((item) => matchesCategory(item, category))?.description?.trim();
+  const categoryIntro = description ? (
+    <p className="mb-8 max-w-3xl whitespace-pre-line text-base leading-8 text-textMuted">
+      {description}
+    </p>
+  ) : null;
 
   if (!filteredPosts.length) {
     return (
-      <div className="flex flex-col items-center py-20 text-center">
-        <div className="w-16 h-16 mb-4 text-textMuted opacity-50 flex items-center justify-center text-4xl">
-          🔍
+      <>
+        {categoryIntro}
+        <div className="flex flex-col items-center py-20 text-center">
+          <div className="w-16 h-16 mb-4 text-textMuted opacity-50 flex items-center justify-center text-4xl">
+            🔍
+          </div>
+          <h3 className="text-xl font-bold mb-2">No posts found</h3>
+          <p className="text-textMuted">Try adjusting your search query or category filter.</p>
         </div>
-        <h3 className="text-xl font-bold mb-2">No posts found</h3>
-        <p className="text-textMuted">Try adjusting your search query or category filter.</p>
-      </div>
+      </>
     );
   }
 
@@ -42,6 +59,7 @@ export function BlogList({ posts }: { posts: SanityPost[] }) {
 
   return (
     <div className="space-y-8 md:space-y-10">
+      {categoryIntro}
       {featuredPost ? (
         <motion.div
           layout

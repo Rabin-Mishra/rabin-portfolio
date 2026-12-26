@@ -35,6 +35,12 @@ export interface SanityCategory {
   color: string;
 }
 
+export interface SanityBlogCategory extends SanityCategory {
+  id: string;
+  description?: string;
+  postCount: number;
+}
+
 export interface SanityAuthor {
   id: string;
   name: string;

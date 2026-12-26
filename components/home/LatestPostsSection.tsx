@@ -7,6 +7,7 @@ import { urlForImage } from "@/sanity/lib/image";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { SanityPost } from "@/lib/types";
+import { categoryColorStyle } from "@/lib/categories";
 import { formatDate } from "@/lib/utils";
 
 export async function LatestPostsSection() {
@@ -42,7 +43,7 @@ export async function LatestPostsSection() {
                 )}
                 {post.category && (
                   <div className="absolute top-4 left-4 z-10">
-                    <Badge className="shadow-lg backdrop-blur-sm bg-background/80 text-primary hover:bg-background/90 border-transparent border">
+                    <Badge style={categoryColorStyle(post.category.color)} className="shadow-lg backdrop-blur-sm bg-background/80 text-primary hover:bg-background/90 border-transparent border">
                       {post.category.title}
                     </Badge>
                   </div>

@@ -4,6 +4,7 @@ import { ArrowRight, Clock, Calendar } from "lucide-react";
 import { urlForImage } from "@/sanity/lib/image";
 import { Badge } from "@/components/ui/Badge";
 import { SanityPost } from "@/lib/types";
+import { categoryColorStyle } from "@/lib/categories";
 import { cn, formatDate } from "@/lib/utils";
 
 export function BlogCard({
@@ -45,7 +46,7 @@ export function BlogCard({
         )}
         {post.category && (
           <div className="absolute left-5 top-5 z-10">
-            <Badge className="border border-white/40 bg-background/85 shadow-lg backdrop-blur-sm text-primary hover:bg-background/95">
+            <Badge style={categoryColorStyle(post.category.color)} className="border border-white/40 bg-background/85 shadow-lg backdrop-blur-sm text-primary hover:bg-background/95">
               {post.category.title}
             </Badge>
           </div>

@@ -132,6 +132,19 @@ export const getAllCategories = groq`
   }
 `;
 
+/** Categories that have at least one published post, in button order. */
+export const getBlogCategories = groq`
+  *[_type == "category" && count(*[_type == "post" && category._ref == ^._id]) > 0]
+    | order(coalesce(order, 9999) asc, lower(title) asc) {
+    "id": _id,
+    title,
+    "slug": slug.current,
+    color,
+    description,
+    "postCount": count(*[_type == "post" && category._ref == ^._id])
+  }
+`;
+
 export const getEducation = groq`
   *[_type == "education"] | order(startDate desc) {
     _id,

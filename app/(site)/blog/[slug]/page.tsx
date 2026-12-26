@@ -10,6 +10,7 @@ import {
   extractPortableTextHeadings,
   extractPortableTextHtmlDocument,
 } from "@/lib/portableText";
+import { categoryColorStyle } from "@/lib/categories";
 import { formatDate } from "@/lib/utils";
 import { PortableTextRenderer } from "@/components/blog/PortableTextRenderer";
 import { HtmlDocumentEmbed } from "@/components/blog/HtmlDocumentEmbed";
@@ -135,7 +136,7 @@ export default async function BlogPostPage({ params }: Props) {
             </div>
 
             {post.category && (
-              <Badge className="mb-6 border-primary/20 bg-primary/10 px-3 py-1 text-sm font-semibold text-primary">
+              <Badge style={categoryColorStyle(post.category.color)} className="mb-6 border-primary/20 bg-primary/10 px-3 py-1 text-sm font-semibold text-primary">
                 {post.category.title}
               </Badge>
             )}
