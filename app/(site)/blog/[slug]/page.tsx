@@ -1,4 +1,4 @@
-import { Metadata } from "next";
+import { Metadata, ResolvingMetadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { Clock, Calendar } from "lucide-react";
@@ -33,25 +33,32 @@ type Props = {
   params: Promise<{ slug: string }>;
 };
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params }: Props, parent: ResolvingMetadata): Promise<Metadata> {
   const { slug } = await params;
   const dynamicClient = await getClient();
   const post = await dynamicClient.fetch<SanityPost>(getPostBySlug, { slug });
   if (!post) return {};
 
+  // openGraph and twitter replace the site-wide values, so the image is passed on.
+  const { openGraph, twitter } = await parent;
+
   return {
-    title: `${post.title} | Rabin Mishra Blog`,
+    title: post.title,
     description: post.excerpt,
+    alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
       type: "article",
       title: post.title,
       description: post.excerpt,
       publishedTime: post.publishedAt,
+      url: `/blog/${post.slug}`,
+      images: openGraph?.images,
     },
     twitter: {
       card: "summary_large_image",
       title: post.title,
       description: post.excerpt,
+      images: twitter?.images,
     },
   };
 }
@@ -99,7 +106,7 @@ export default async function BlogPostPage({ params }: Props) {
       name: "Rabin Mishra",
       logo: {
         "@type": "ImageObject",
-        url: `${SITE_CONFIG.url}/icon.png`,
+        url: `${SITE_CONFIG.url}/profile.jpeg`,
       },
     },
   };

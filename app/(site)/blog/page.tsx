@@ -11,7 +11,8 @@ import { getBlogCategories, getSiteConfig } from "@/sanity/lib/queries";
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "DevOps & Cloud Blog | Rabin Mishra",
+  title: "DevOps & Cloud Blog",
+  alternates: { canonical: "/blog" },
   description: "Read my latest articles, tutorials, and insights on AWS, Docker, Kubernetes, Terraform, and DevOps best practices.",
 };
 

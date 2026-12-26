@@ -15,7 +15,7 @@ export const metadata = {
   title: "DevOps & Cloud Infrastructure Portfolio",
   description: "Fresh BE IT graduate passionate about automating infrastructure and cloud systems. Based in Kathmandu, Nepal.",
   alternates: {
-    canonical: 'https://rabinmishra.com.np',
+    canonical: "/",
   },
 };
 

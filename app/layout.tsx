@@ -3,6 +3,7 @@ import { Inter } from 'next/font/google';
 import './globals.css';
 import { Analytics } from '@vercel/analytics/react';
 import { client } from '@/sanity/lib/client';
+import { urlForImage } from '@/sanity/lib/image';
 import { getSiteConfig } from '@/sanity/lib/queries';
 import { SanitySiteConfig } from '@/lib/types';
 import { SITE_CONFIG as FALLBACK_CONFIG } from '@/lib/constants';
@@ -17,14 +18,19 @@ export async function generateMetadata(): Promise<Metadata> {
   
   // Use fallback if sanity fails or isn't seeded
   const description = config?.shortBio || FALLBACK_CONFIG.description;
-  const url = config?.domain || FALLBACK_CONFIG.url;
   const authorName = config?.ownerName || FALLBACK_CONFIG.author;
+  const socialImage = {
+    url: config?.ogImage?.asset
+      ? urlForImage(config.ogImage).width(1200).height(630).fit('crop').url()
+      : '/og',
+    width: 1200,
+    height: 630,
+    alt: authorName,
+  };
 
   return {
     metadataBase: new URL('https://rabinmishra.com.np'),
-    alternates: {
-      canonical: 'https://rabinmishra.com.np',
-    },
+    // No canonical here: every page would inherit it. Each page sets its own.
     title: {
       template: `${authorName} | %s`,
       default: `${authorName} | DevOps Engineer`,
@@ -36,15 +42,17 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       title: authorName,
       description: description,
-      url: url,
+      url: './', // resolved to the address of the current page
       siteName: `${authorName} Portfolio`,
       locale: "en_US",
       type: "website",
+      images: [socialImage],
     },
     twitter: {
       card: "summary_large_image",
       title: authorName,
       description: description,
+      images: [socialImage],
     },
   };
 }

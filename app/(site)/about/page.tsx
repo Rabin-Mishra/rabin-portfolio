@@ -1,3 +1,4 @@
+import { Metadata } from "next";
 import { AboutHero } from "@/components/about/AboutHero";
 import { SkillsGrid } from "@/components/about/SkillsGrid";
 import { WorkExperienceTimeline } from "@/components/about/WorkExperienceTimeline";
@@ -12,10 +13,15 @@ import { SanitySiteConfig } from "@/lib/types";
 // Refresh from Sanity at most every 5 minutes; the /api/revalidate webhook does it at once.
 export const revalidate = 300;
 
-export const metadata = {
-  title: "About Rabin Mishra",
-  description: "Learn more about Rabin Mishra, an IT Engineer and DevOps enthusiast with 18+ certifications and a proven track record. Based in Kathmandu, Nepal.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const certificationCount = await client.fetch<number>(`count(*[_type == "certification"])`);
+
+  return {
+    title: "About",
+    description: `Learn more about Rabin Mishra, an IT Engineer and DevOps enthusiast with ${certificationCount} certifications and a proven track record. Based in Kathmandu, Nepal.`,
+    alternates: { canonical: "/about" },
+  };
+}
 
 export default async function AboutPage() {
   const config = await client.fetch<SanitySiteConfig | null>(getSiteConfig);

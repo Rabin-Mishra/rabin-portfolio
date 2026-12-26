@@ -9,7 +9,8 @@ import { SanitySiteConfig } from "@/lib/types";
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "Contact Me | Rabin Mishra",
+  title: "Contact Me",
+  alternates: { canonical: "/contact" },
   description: "Get in touch for DevOps roles, freelance projects, technical collaborations, or just to say hi.",
 };
 

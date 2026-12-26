@@ -9,7 +9,8 @@ import { getAllPublications } from "@/sanity/lib/queries";
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "Publications | Rabin Mishra",
+  title: "Publications",
+  alternates: { canonical: "/publications" },
   description: "Browse academic research papers, publications, and technical documents authored or co-authored by Rabin Mishra.",
 };
 

@@ -8,7 +8,8 @@ import { getSiteConfig } from "@/sanity/lib/queries";
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "Projects | Rabin Mishra",
+  title: "Projects",
+  alternates: { canonical: "/projects" },
   description: "Explore my latest cloud infrastructure, CI/CD pipelines, and software development projects.",
 };
 

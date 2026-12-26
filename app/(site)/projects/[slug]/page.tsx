@@ -30,6 +30,7 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   return {
     title: `${project.title} | Projects`,
     description: project.description,
+    alternates: { canonical: `/projects/${project.slug}` },
   };
 }
 
