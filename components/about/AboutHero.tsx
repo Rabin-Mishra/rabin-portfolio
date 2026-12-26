@@ -3,6 +3,7 @@ import { MapPin, Briefcase } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { urlForImage } from "@/sanity/lib/image";
 import { PortableTextRenderer } from "@/components/blog/PortableTextRenderer";
+import { ABOUT_DEFAULTS } from "@/lib/constants";
 import { SanitySiteConfig } from "@/lib/types";
 
 interface AboutHeroProps {
@@ -47,7 +48,7 @@ export function AboutHero({ config }: AboutHeroProps) {
           <div className="lg:col-span-8">
             <h2 className="text-2xl md:text-3xl font-bold mb-6 flex items-center gap-3">
               <Briefcase className="w-6 h-6 text-primary" />
-              About Me
+              {config?.aboutHeading || ABOUT_DEFAULTS.aboutHeading}
             </h2>
             <div className="space-y-6 text-lg text-textMuted leading-relaxed">
               {config?.longBio && config.longBio.length > 0 ? (

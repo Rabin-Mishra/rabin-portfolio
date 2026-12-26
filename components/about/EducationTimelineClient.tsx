@@ -7,7 +7,13 @@ import { SanityEducation } from "@/lib/types";
 import { formatDateRange } from "@/lib/dates";
 import { OrganisationLogo } from "./OrganisationLogo";
 
-export function EducationTimelineClient({ educations }: { educations: SanityEducation[] }) {
+interface EducationTimelineClientProps {
+  educations: SanityEducation[];
+  heading: string;
+  intro?: string;
+}
+
+export function EducationTimelineClient({ educations, heading, intro }: EducationTimelineClientProps) {
   if (!educations || educations.length === 0) {
     return (
       <section className="py-20">
@@ -24,8 +30,9 @@ export function EducationTimelineClient({ educations }: { educations: SanityEduc
         <div className="mb-12">
           <h2 className="text-3xl font-bold mb-4 flex items-center gap-3">
             <GraduationCap className="w-8 h-8 text-primary" />
-            Education
+            {heading}
           </h2>
+          {intro && <p className="text-textMuted max-w-2xl">{intro}</p>}
         </div>
 
         <div className="relative border-l border-border ml-4 md:ml-6 space-y-12 pb-4">

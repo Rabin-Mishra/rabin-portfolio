@@ -6,9 +6,11 @@ import { Button } from "@/components/ui/Button";
 
 interface ResumeDownloadSectionProps {
   resumeUrl?: string;
+  heading: string;
+  intro: string;
 }
 
-export function ResumeDownloadSection({ resumeUrl }: ResumeDownloadSectionProps) {
+export function ResumeDownloadSection({ resumeUrl, heading, intro }: ResumeDownloadSectionProps) {
   if (!resumeUrl) return null;
 
   return (
@@ -30,10 +32,10 @@ export function ResumeDownloadSection({ resumeUrl }: ResumeDownloadSectionProps)
               </div>
 
               <h2 className="text-2xl md:text-3xl font-bold text-textPrimary mb-3">
-                Get My Resume
+                {heading}
               </h2>
               <p className="text-textMuted mb-8 max-w-md mx-auto leading-relaxed">
-                Download my full resume to learn more about my experience, skills, certifications, and projects.
+                {intro}
               </p>
 
               <Button

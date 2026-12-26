@@ -135,6 +135,18 @@ export interface SanitySiteConfig {
   projectsDescription?: string;
   blogTitle?: string;
   blogDescription?: string;
+  aboutHeading?: string;
+  skillsHeading?: string;
+  skillsIntro?: string;
+  experienceHeading?: string;
+  experienceIntro?: string;
+  educationHeading?: string;
+  educationIntro?: string;
+  certificationsHeading?: string;
+  certificationsIntro?: string;
+  resumeHeading?: string;
+  resumeIntro?: string;
+  credlyUrl?: string;
 }
 
 export interface SanityWorkExperience {

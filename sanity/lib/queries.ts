@@ -197,7 +197,19 @@ export const getSiteConfig = groq`
     projectsTitle,
     projectsDescription,
     blogTitle,
-    blogDescription
+    blogDescription,
+    aboutHeading,
+    skillsHeading,
+    skillsIntro,
+    experienceHeading,
+    experienceIntro,
+    educationHeading,
+    educationIntro,
+    certificationsHeading,
+    certificationsIntro,
+    resumeHeading,
+    resumeIntro,
+    credlyUrl
   }
 `;
 

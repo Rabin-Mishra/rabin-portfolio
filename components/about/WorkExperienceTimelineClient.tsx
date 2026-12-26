@@ -8,15 +8,22 @@ import { SanityWorkExperience } from "@/lib/types";
 import { OrganisationLogo } from "./OrganisationLogo";
 import { PlainTextDescription } from "./PlainTextDescription";
 
-export function WorkExperienceTimelineClient({ experiences }: { experiences: SanityWorkExperience[] }) {
+interface WorkExperienceTimelineClientProps {
+  experiences: SanityWorkExperience[];
+  heading: string;
+  intro?: string;
+}
+
+export function WorkExperienceTimelineClient({ experiences, heading, intro }: WorkExperienceTimelineClientProps) {
   return (
     <section id="experience" className="py-20">
       <div className="container mx-auto px-4 md:px-8">
         <div className="mb-12">
           <h2 className="text-3xl font-bold mb-4 flex items-center gap-3">
             <BriefcaseBusiness className="w-8 h-8 text-primary" />
-            Work Experience
+            {heading}
           </h2>
+          {intro && <p className="text-textMuted max-w-2xl">{intro}</p>}
         </div>
 
         <div className="relative border-l border-border ml-4 md:ml-6 space-y-12 pb-4">

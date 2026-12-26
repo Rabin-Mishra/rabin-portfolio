@@ -1,7 +1,12 @@
 import { Github, Linkedin, Award } from "lucide-react";
-import { SOCIAL_LINKS } from "@/lib/constants";
+import { ABOUT_DEFAULTS, SOCIAL_LINKS } from "@/lib/constants";
+import { SanitySiteConfig } from "@/lib/types";
+import { client } from "@/sanity/lib/client";
+import { getSiteConfig } from "@/sanity/lib/queries";
 
-export function AuthorCard() {
+export async function AuthorCard() {
+  const config = await client.fetch<SanitySiteConfig | null>(getSiteConfig);
+
   return (
     <div className="relative my-14 overflow-hidden rounded-[30px] border border-border/70 bg-[radial-gradient(circle_at_top_left,rgba(59,130,246,0.12),transparent_38%),linear-gradient(180deg,rgba(248,250,252,0.95),rgba(241,245,249,0.92))] p-6 shadow-[0_24px_80px_-56px_rgba(15,23,42,0.45)] md:p-8">
       <div className="flex flex-col items-center gap-6 sm:flex-row sm:items-start">
@@ -34,7 +39,7 @@ export function AuthorCard() {
             </div>
             
             <a 
-              href="https://www.credly.com/users/rabin-mishra/badges#credly" 
+              href={config?.credlyUrl || ABOUT_DEFAULTS.credlyUrl} 
               target="_blank" 
               rel="noopener noreferrer" 
               className="flex items-center gap-2 rounded-full border border-border bg-background/80 px-3 py-1.5 text-xs font-medium text-textMuted transition-colors hover:border-primary/30 hover:bg-primary/5 hover:text-primary sm:ml-auto"

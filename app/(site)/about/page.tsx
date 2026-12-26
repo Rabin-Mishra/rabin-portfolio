@@ -6,6 +6,7 @@ import { CertificationsSection } from "@/components/about/CertificationsSection"
 import { ResumeDownloadSection } from "@/components/about/ResumeDownloadSection";
 import { client } from "@/sanity/lib/client";
 import { getSiteConfig } from "@/sanity/lib/queries";
+import { ABOUT_DEFAULTS } from "@/lib/constants";
 import { SanitySiteConfig } from "@/lib/types";
 
 export const metadata = {
@@ -19,11 +20,15 @@ export default async function AboutPage() {
   return (
     <>
       <AboutHero config={config} />
-      <SkillsGrid />
-      <WorkExperienceTimeline />
-      <EducationTimeline />
-      <CertificationsSection />
-      <ResumeDownloadSection resumeUrl={config?.resumeFileUrl} />
+      <SkillsGrid config={config} />
+      <WorkExperienceTimeline config={config} />
+      <EducationTimeline config={config} />
+      <CertificationsSection config={config} />
+      <ResumeDownloadSection
+        resumeUrl={config?.resumeFileUrl}
+        heading={config?.resumeHeading || ABOUT_DEFAULTS.resumeHeading}
+        intro={config?.resumeIntro || ABOUT_DEFAULTS.resumeIntro}
+      />
     </>
   );
 }
