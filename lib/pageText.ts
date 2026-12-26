@@ -39,6 +39,18 @@ export const PAGE_TEXT_DEFAULTS = {
   authorCardRole: "IT Engineer and DevOps-focused builder",
   authorCardBio:
     "I write about resilient infrastructure, practical automation, and the lessons that come from shipping systems in the real world. The goal is simple: make complex implementation details feel approachable and useful.",
+
+  // Search result descriptions (the About page builds its own from the data)
+  homeMetaDescription:
+    "Fresh BE IT graduate passionate about automating infrastructure and cloud systems. Based in Kathmandu, Nepal.",
+  projectsMetaDescription:
+    "Explore my latest cloud infrastructure, CI/CD pipelines, and software development projects.",
+  publicationsMetaDescription:
+    "Browse academic research papers, publications, and technical documents authored or co-authored by Rabin Mishra.",
+  blogMetaDescription:
+    "Read my latest articles, tutorials, and insights on AWS, Docker, Kubernetes, Terraform, and DevOps best practices.",
+  contactMetaDescription:
+    "Get in touch for DevOps roles, freelance projects, technical collaborations, or just to say hi.",
 };
 
 export type PageTextKey = keyof typeof PAGE_TEXT_DEFAULTS;

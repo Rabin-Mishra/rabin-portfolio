@@ -11,11 +11,15 @@ import { getBlogCategories, getSiteConfig } from "@/sanity/lib/queries";
 // Refresh from Sanity at most every 5 minutes; the /api/revalidate webhook does it at once.
 export const revalidate = 300;
 
-export const metadata: Metadata = {
-  title: "DevOps & Cloud Blog",
-  alternates: { canonical: "/blog" },
-  description: "Read my latest articles, tutorials, and insights on AWS, Docker, Kubernetes, Terraform, and DevOps best practices.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const config = await client.fetch<SanitySiteConfig | null>(getSiteConfig);
+
+  return {
+    title: "DevOps & Cloud Blog",
+    alternates: { canonical: "/blog" },
+    description: pageText(config, "blogMetaDescription"),
+  };
+}
 
 const getAllPostsQuery = `*[_type == "post"] | order(publishedAt desc) {
   "id": _id, title, "slug": slug.current, excerpt, publishedAt, readTime, coverImage, tags,

@@ -176,6 +176,12 @@ export interface SanitySiteConfig {
   authorCardLabel?: string;
   authorCardRole?: string;
   authorCardBio?: string;
+  homeMetaDescription?: string;
+  aboutMetaDescription?: string;
+  projectsMetaDescription?: string;
+  publicationsMetaDescription?: string;
+  blogMetaDescription?: string;
+  contactMetaDescription?: string;
 }
 
 export interface SanityWorkExperience {

@@ -14,11 +14,16 @@ import { SanitySiteConfig } from "@/lib/types";
 export const revalidate = 300;
 
 export async function generateMetadata(): Promise<Metadata> {
-  const certificationCount = await client.fetch<number>(`count(*[_type == "certification"])`);
+  const [certificationCount, config] = await Promise.all([
+    client.fetch<number>(`count(*[_type == "certification"])`),
+    client.fetch<SanitySiteConfig | null>(getSiteConfig),
+  ]);
 
   return {
     title: "About",
-    description: `Learn more about Rabin Mishra, an IT Engineer and DevOps enthusiast with ${certificationCount} certifications and a proven track record. Based in Kathmandu, Nepal.`,
+    description:
+      config?.aboutMetaDescription?.trim() ||
+      `Learn more about Rabin Mishra, an IT Engineer and DevOps enthusiast with ${certificationCount} certifications and a proven track record. Based in Kathmandu, Nepal.`,
     alternates: { canonical: "/about" },
   };
 }

@@ -3,16 +3,21 @@ import { ContactForm } from "@/components/contact/ContactForm";
 import { ContactInfo } from "@/components/contact/ContactInfo";
 import { client } from "@/sanity/lib/client";
 import { getSiteConfig } from "@/sanity/lib/queries";
+import { pageText } from "@/lib/pageText";
 import { SanitySiteConfig } from "@/lib/types";
 
 // Refresh from Sanity at most every 5 minutes; the /api/revalidate webhook does it at once.
 export const revalidate = 300;
 
-export const metadata: Metadata = {
-  title: "Contact Me",
-  alternates: { canonical: "/contact" },
-  description: "Get in touch for DevOps roles, freelance projects, technical collaborations, or just to say hi.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const config = await client.fetch<SanitySiteConfig | null>(getSiteConfig);
+
+  return {
+    title: "Contact Me",
+    alternates: { canonical: "/contact" },
+    description: pageText(config, "contactMetaDescription"),
+  };
+}
 
 export default async function ContactPage() {
   const config = await client.fetch<SanitySiteConfig | null>(getSiteConfig);

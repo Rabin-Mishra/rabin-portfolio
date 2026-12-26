@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const config = await client.fetch<SanitySiteConfig | null>(getSiteConfig);
   
   // Use fallback if sanity fails or isn't seeded
-  const description = config?.shortBio || FALLBACK_CONFIG.description;
+  const description = config?.metaDescription || config?.shortBio || FALLBACK_CONFIG.description;
   const authorName = config?.ownerName || FALLBACK_CONFIG.author;
   const socialImage = {
     url: config?.ogImage?.asset

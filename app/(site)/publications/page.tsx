@@ -9,11 +9,15 @@ import { getAllPublications, getSiteConfig } from "@/sanity/lib/queries";
 // Refresh from Sanity at most every 5 minutes; the /api/revalidate webhook does it at once.
 export const revalidate = 300;
 
-export const metadata: Metadata = {
-  title: "Publications",
-  alternates: { canonical: "/publications" },
-  description: "Browse academic research papers, publications, and technical documents authored or co-authored by Rabin Mishra.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const config = await client.fetch<SanitySiteConfig | null>(getSiteConfig);
+
+  return {
+    title: "Publications",
+    alternates: { canonical: "/publications" },
+    description: pageText(config, "publicationsMetaDescription"),
+  };
+}
 
 export default async function PublicationsPage() {
   const [publications, config] = await Promise.all([
