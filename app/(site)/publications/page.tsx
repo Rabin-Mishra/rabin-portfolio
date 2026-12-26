@@ -1,9 +1,10 @@
 import { Metadata } from "next";
 import { Suspense } from "react";
 import { client } from "@/sanity/lib/client";
-import { SanityPublication } from "@/lib/types";
+import { pageText } from "@/lib/pageText";
+import { SanityPublication, SanitySiteConfig } from "@/lib/types";
 import { PublicationsList } from "@/components/publications/PublicationsList";
-import { getAllPublications } from "@/sanity/lib/queries";
+import { getAllPublications, getSiteConfig } from "@/sanity/lib/queries";
 
 // Refresh from Sanity at most every 5 minutes; the /api/revalidate webhook does it at once.
 export const revalidate = 300;
@@ -15,7 +16,10 @@ export const metadata: Metadata = {
 };
 
 export default async function PublicationsPage() {
-  const publications = await client.fetch<SanityPublication[]>(getAllPublications);
+  const [publications, config] = await Promise.all([
+    client.fetch<SanityPublication[]>(getAllPublications),
+    client.fetch<SanitySiteConfig | null>(getSiteConfig),
+  ]);
 
   return (
     <div className="mx-auto max-w-[1500px] px-4 py-12 md:px-8 lg:py-20">
@@ -23,13 +27,13 @@ export default async function PublicationsPage() {
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_280px] lg:items-end">
           <div className="max-w-4xl">
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.28em] text-textMuted">
-              Research
+              {pageText(config, "publicationsLabel")}
             </p>
             <h1 className="font-editorial text-4xl font-semibold tracking-[-0.04em] text-textPrimary md:text-6xl">
-              Academic Papers & Publications
+              {pageText(config, "publicationsTitle")}
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-8 text-textMuted md:text-lg">
-              Explore my academic research, technical publications, and study papers covering MLOps pipelines, containerized system architectures, and network automation.
+              {pageText(config, "publicationsDescription")}
             </p>
           </div>
 
@@ -39,12 +43,12 @@ export default async function PublicationsPage() {
               <div className="mt-1 text-sm text-textMuted">Total Papers</div>
             </div>
             <div className="rounded-2xl border border-border/70 bg-background/80 px-4 py-4 backdrop-blur">
-              <div className="text-2xl font-bold text-textPrimary">IEEE & More</div>
-              <div className="mt-1 text-sm text-textMuted">Indexed Venues</div>
+              <div className="text-2xl font-bold text-textPrimary">{pageText(config, "publicationsTile1Title")}</div>
+              <div className="mt-1 text-sm text-textMuted">{pageText(config, "publicationsTile1Text")}</div>
             </div>
             <div className="rounded-2xl border border-border/70 bg-background/80 px-4 py-4 backdrop-blur">
-              <div className="text-2xl font-bold text-textPrimary">Open</div>
-              <div className="mt-1 text-sm text-textMuted">PDFs Verifiable</div>
+              <div className="text-2xl font-bold text-textPrimary">{pageText(config, "publicationsTile2Title")}</div>
+              <div className="mt-1 text-sm text-textMuted">{pageText(config, "publicationsTile2Text")}</div>
             </div>
           </div>
         </div>

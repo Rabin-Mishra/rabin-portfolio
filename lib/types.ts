@@ -161,6 +161,18 @@ export interface SanitySiteConfig {
   latestPostsIntro?: string;
   featuredPublicationsHeading?: string;
   featuredPublicationsIntro?: string;
+  publicationsLabel?: string;
+  publicationsTitle?: string;
+  publicationsDescription?: string;
+  publicationsTile1Title?: string;
+  publicationsTile1Text?: string;
+  publicationsTile2Title?: string;
+  publicationsTile2Text?: string;
+  blogLabel?: string;
+  blogTile1Title?: string;
+  blogTile1Text?: string;
+  blogTile2Title?: string;
+  blogTile2Text?: string;
 }
 
 export interface SanityWorkExperience {

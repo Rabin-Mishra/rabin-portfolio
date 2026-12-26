@@ -16,6 +16,23 @@ export const PAGE_TEXT_DEFAULTS = {
   featuredPublicationsHeading: "Featured Publications",
   featuredPublicationsIntro:
     "Research papers, academic publications, and technical documents I have authored or co-authored.",
+
+  // Publications page
+  publicationsLabel: "Research",
+  publicationsTitle: "Academic Papers & Publications",
+  publicationsDescription:
+    "Explore my academic research, technical publications, and study papers covering MLOps pipelines, containerized system architectures, and network automation.",
+  publicationsTile1Title: "IEEE & More",
+  publicationsTile1Text: "Indexed Venues",
+  publicationsTile2Title: "Open",
+  publicationsTile2Text: "PDFs Verifiable",
+
+  // Blog page
+  blogLabel: "Publication",
+  blogTile1Title: "Medium",
+  blogTile1Text: "Editorial reading feel",
+  blogTile2Title: "Sanity",
+  blogTile2Text: "Markdown-friendly workflow",
 };
 
 export type PageTextKey = keyof typeof PAGE_TEXT_DEFAULTS;

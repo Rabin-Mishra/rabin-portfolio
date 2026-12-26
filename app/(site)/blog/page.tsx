@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import { Suspense } from "react";
 import { client } from "@/sanity/lib/client";
+import { pageText } from "@/lib/pageText";
 import { SanityBlogCategory, SanityPost, SanitySiteConfig } from "@/lib/types";
 import { BlogSearch } from "@/components/blog/BlogSearch";
 import { CategoryFilter } from "@/components/blog/CategoryFilter";
@@ -38,7 +39,7 @@ export default async function BlogPage() {
           <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_280px] lg:items-end">
             <div className="max-w-4xl">
               <p className="mb-3 text-xs font-semibold uppercase tracking-[0.28em] text-textMuted">
-                Publication
+                {pageText(config, "blogLabel")}
               </p>
               <h1 className="font-editorial text-4xl font-semibold tracking-[-0.04em] text-textPrimary md:text-6xl">
                 {blogTitle}
@@ -54,12 +55,12 @@ export default async function BlogPage() {
                 <div className="mt-1 text-sm text-textMuted">Published posts</div>
               </div>
               <div className="rounded-2xl border border-border/70 bg-background/80 px-4 py-4 backdrop-blur">
-                <div className="text-2xl font-bold text-textPrimary">Medium</div>
-                <div className="mt-1 text-sm text-textMuted">Editorial reading feel</div>
+                <div className="text-2xl font-bold text-textPrimary">{pageText(config, "blogTile1Title")}</div>
+                <div className="mt-1 text-sm text-textMuted">{pageText(config, "blogTile1Text")}</div>
               </div>
               <div className="rounded-2xl border border-border/70 bg-background/80 px-4 py-4 backdrop-blur">
-                <div className="text-2xl font-bold text-textPrimary">Sanity</div>
-                <div className="mt-1 text-sm text-textMuted">Markdown-friendly workflow</div>
+                <div className="text-2xl font-bold text-textPrimary">{pageText(config, "blogTile2Title")}</div>
+                <div className="mt-1 text-sm text-textMuted">{pageText(config, "blogTile2Text")}</div>
               </div>
             </div>
           </div>

@@ -79,6 +79,7 @@ Updated with every commit. All new fields are optional, live in **Site Configura
 | Commit | Change | Verified by |
 |---|---|---|
 | Home page headings | *Home page* group: heading and intro for Technologies, Featured projects, Latest posts and Featured publications | Type-check, lint, build; page text identical to before |
+| Publications and blog headers | *Publications page* group: label, title, description and two tiles. *Blog page* group: label and two tiles | Same checks; page text identical |
 <!-- follow-up-end -->
 
 ## Decisions

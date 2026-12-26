@@ -230,7 +230,19 @@ export const getSiteConfig = groq`
     latestPostsHeading,
     latestPostsIntro,
     featuredPublicationsHeading,
-    featuredPublicationsIntro
+    featuredPublicationsIntro,
+    publicationsLabel,
+    publicationsTitle,
+    publicationsDescription,
+    publicationsTile1Title,
+    publicationsTile1Text,
+    publicationsTile2Title,
+    publicationsTile2Text,
+    blogLabel,
+    blogTile1Title,
+    blogTile1Text,
+    blogTile2Title,
+    blogTile2Text
   }
 `;
 
