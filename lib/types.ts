@@ -173,6 +173,9 @@ export interface SanitySiteConfig {
   blogTile1Text?: string;
   blogTile2Title?: string;
   blogTile2Text?: string;
+  authorCardLabel?: string;
+  authorCardRole?: string;
+  authorCardBio?: string;
 }
 
 export interface SanityWorkExperience {

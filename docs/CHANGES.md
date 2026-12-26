@@ -80,6 +80,7 @@ Updated with every commit. All new fields are optional, live in **Site Configura
 |---|---|---|
 | Home page headings | *Home page* group: heading and intro for Technologies, Featured projects, Latest posts and Featured publications | Type-check, lint, build; page text identical to before |
 | Publications and blog headers | *Publications page* group: label, title, description and two tiles. *Blog page* group: label and two tiles | Same checks; page text identical |
+| Author card | *Blog page* group: label, role and short bio. Name, GitHub and LinkedIn now come from Site Configuration; the LinkedIn link was an older hard-coded address | Same checks; card compared with the previous version, only the LinkedIn address differs |
 <!-- follow-up-end -->
 
 ## Decisions

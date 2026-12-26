@@ -33,6 +33,12 @@ export const PAGE_TEXT_DEFAULTS = {
   blogTile1Text: "Editorial reading feel",
   blogTile2Title: "Sanity",
   blogTile2Text: "Markdown-friendly workflow",
+
+  // Author card under blog posts
+  authorCardLabel: "About the author",
+  authorCardRole: "IT Engineer and DevOps-focused builder",
+  authorCardBio:
+    "I write about resilient infrastructure, practical automation, and the lessons that come from shipping systems in the real world. The goal is simple: make complex implementation details feel approachable and useful.",
 };
 
 export type PageTextKey = keyof typeof PAGE_TEXT_DEFAULTS;

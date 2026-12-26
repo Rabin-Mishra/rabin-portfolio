@@ -242,7 +242,10 @@ export const getSiteConfig = groq`
     blogTile1Title,
     blogTile1Text,
     blogTile2Title,
-    blogTile2Text
+    blogTile2Text,
+    authorCardLabel,
+    authorCardRole,
+    authorCardBio
   }
 `;
 

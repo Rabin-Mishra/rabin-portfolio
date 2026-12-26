@@ -20,6 +20,12 @@ export default defineType({
   ],
   fieldsets: [
     {
+      name: "authorCard",
+      title: "Author card under blog posts",
+      description: "All optional. The name, GitHub and LinkedIn come from the General tab, the Credly link from the About page tab.",
+      options: { collapsible: true, collapsed: false },
+    },
+    {
       name: "blogTiles",
       title: "Label and tiles in the page header",
       description: "All optional. The text shown in grey is used while a field is empty.",
@@ -470,6 +476,31 @@ export default defineType({
       group: "blog",
       fieldset: "blogTiles",
       placeholder: PAGE_TEXT_DEFAULTS.blogTile2Text,
+    }),
+    defineField({
+      name: "authorCardLabel",
+      title: "Small label",
+      type: "string",
+      group: "blog",
+      fieldset: "authorCard",
+      placeholder: PAGE_TEXT_DEFAULTS.authorCardLabel,
+    }),
+    defineField({
+      name: "authorCardRole",
+      title: "Role",
+      type: "string",
+      group: "blog",
+      fieldset: "authorCard",
+      placeholder: PAGE_TEXT_DEFAULTS.authorCardRole,
+    }),
+    defineField({
+      name: "authorCardBio",
+      title: "Short bio",
+      type: "text",
+      rows: 3,
+      group: "blog",
+      fieldset: "authorCard",
+      placeholder: PAGE_TEXT_DEFAULTS.authorCardBio,
     }),
   ],
 });
