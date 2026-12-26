@@ -54,10 +54,11 @@ A highly optimized modern personal portfolio seamlessly bridging the divide betw
 1. Create a project at [sanity.io/manage](https://www.sanity.io/manage)
 2. Copy your **Project ID** from the dashboard into `.env.local` (`NEXT_PUBLIC_SANITY_PROJECT_ID`)
 3. Create an **API token (Editor role)** from API settings and place it in `.env.local` (`SANITY_API_TOKEN`)
-4. **Seed the Database:**
+4. **Seed the Database (new, empty datasets only):**
    ```bash
-   npm run seed
+   CONFIRM_DESTRUCTIVE=yes npm run seed -- --dataset=<name>
    ```
+   > **Warning:** `seed` deletes all posts, projects, categories and authors first, `seed:extended` overwrites the site configuration, and `cleanup` deletes nearly everything. All three refuse to run without the confirmation and an explicit dataset.
 5. **Deploy the Studio:** (To make it publicly accessible on Vercel via `/studio`, it builds automatically. If deploying Sanity independently, run `npx sanity deploy`).
 
 ## Vercel Deployment
@@ -94,8 +95,8 @@ For testing the production build behavior exactly as it would run on a Linux ser
 
 1. Navigate to your deployed Studio (e.g., `https://rabinmishra.com.np/studio`) or run locally.
 2. Click **"Posts"** on the left pane, then click **"Create"**.
-3. Fill out the `Title`, `Slug` (Click "Generate"), select a `Category`, add a `Cover Image`, and write your `Body` utilizing Portable Text blocks, inline images, and code snippets.
-4. Hit **Publish**. Because of Next.js Incremental Static Regeneration (ISR), your website will automatically rebuild the cached variant and surface your blog post within 1 hour.
+3. Fill out the `Title`, `Slug` (Click "Generate"), select a `Category`, add a `Cover Image`, and write your `Body` utilizing Portable Text blocks, inline images, and code snippets. Alternatively, upload a full HTML file and leave the `Body` empty.
+4. Hit **Publish**. The article is live immediately. The blog list and home page follow at once with the Sanity webhook, or within about 5 minutes without it.
 
 ## Migrate Older Markdown Posts
 
@@ -111,13 +112,25 @@ The script reads posts that still look like Markdown, converts them into Portabl
 
 The flow mirrors Blog Posts seamlessly. Navigate via Sanity Studio to **"Projects"** → Create. Toggle the `Featured` boolean logic if you want the project displayed as paramount on your `/projects` page.
 
-## Updating Certifications
+## Editing Content in Studio
 
-Your certifications are managed at the edge. To update them:
-1. Open up `lib/constants.ts` inside the codebase.
-2. Locate the `CERTIFICATES` array block.
-3. Add, edit, or adjust your certification items. 
-4. Commit your adjustments to the `main` branch and observe the CI/CD pipeline naturally redeploy.
+Open `/studio`, edit a document and press **Publish**. The site updates by itself: straight away once the Sanity webhook is set up (`/api/revalidate`), otherwise within about 5 minutes. Blog posts and project pages always show the latest version. No code change or redeploy is needed.
+
+| Document type | What it controls |
+| :--- | :--- |
+| **Site Configuration** | Name, bio, contact details, profile photo, resume, hero roles, terminal lines and stats. Also the headings and intros of the Projects, Blog and Contact pages and of every About page section, the Credly link and the social sharing image. Fields are grouped by page |
+| **Work Experience** | The Work Experience section on `/about`: role, company, dates, location, logo, website and tech badges. In the description, start a line with `•` or `-` for a bullet point |
+| **Education** | The Education timeline on `/about`, including logo and website |
+| **Certification** | The certification cards and their count on `/about` |
+| **Skill** | Skills on `/about` and the technology logos on the home page |
+| **Project** | `/projects` and the project pages. **Featured** also shows it on the home page |
+| **Post** | Blog articles, written in the editor or uploaded as an HTML file |
+| **Category** | The blog filter buttons and badges |
+| **Publication** | `/publications`. **Featured** also shows it on the home page |
+
+- **Order:** work experience is sorted newest first. A **Display Order** number overrides that: numbered entries come first, lowest number at the top.
+- **Logos:** upload an image to the logo field and fill in its alt text, which is required. Without a logo, the initials are shown.
+- **Categories:** a button appears once a category has at least one published post. Optionally set a display order, a description (shown above the posts) and a colour, as a hex code such as `#166534`.
 
 ## Environment Variables Reference
 
@@ -125,12 +138,13 @@ Your certifications are managed at the edge. To update them:
 | :--- | :--- | :--- |
 | `NEXT_PUBLIC_SANITY_PROJECT_ID` | Your unique Sanity Project ID string. | sanity.io/manage → Project Settings |
 | `NEXT_PUBLIC_SANITY_DATASET` | Datastore specifier. Generally just `production`. | sanity.io/manage → Datasets |
-| `SANITY_API_TOKEN` | Auth token permitting creation/editing via `npm run seed`. | sanity.io/manage → API → Add Token (Editor) |
-| `RESEND_API_KEY` | Authenticates backend React requests to transmit Contact emails. | resend.com → API Keys → Create Key |
-| `NEXT_PUBLIC_SITE_URL` | Used for generating strict OpenGraph URL Metadata. | Self-evident (`https://rabinmishra.com.np`) |
-| `VERCEL_TOKEN` | Authenticates GitHub Actions pipelines pushing code to Vercel. | vercel.com/account/tokens |
-| `VERCEL_ORG_ID` | Tied to your Vercel User identifier. | .vercel/project.json (After `vercel link`) |
-| `VERCEL_PROJECT_ID` | Unique key specifying which internal Vercel project to target.| .vercel/project.json (After `vercel link`) |
+| `SANITY_API_TOKEN` | Editor token for `seed:extended`, `cleanup` and `migrate:posts`. Not needed by the website if `SANITY_API_READ_TOKEN` is set. | sanity.io/manage → API → Add Token (Editor) |
+| `SANITY_TOKEN` | Editor token, used by `npm run seed` only. | sanity.io/manage → API → Add Token (Editor) |
+| `SANITY_API_READ_TOKEN` | Lets the server show drafts in preview mode. | sanity.io/manage → API → Add Token (Viewer) |
+| `SANITY_PREVIEW_SECRET` | Protects preview mode, which is disabled without it. | Any long random string |
+| `SANITY_WEBHOOK_SECRET` | Verifies the Sanity webhook that refreshes the site. | Any long random string, same as in the webhook |
+| `RESEND_API_KEY` | Sends the contact form emails. | resend.com → API Keys → Create Key |
+| `CONTACT_FROM_EMAIL` | Optional sender for contact emails. Defaults to Resend's test sender. | A domain verified in Resend |
 
 ## Project Structure
 
@@ -138,7 +152,7 @@ Your certifications are managed at the edge. To update them:
 ├── app/                  # Next.js 15 App router structure
 │   ├── (site)/           # Site pages (/about, /projects, /blog)
 │   ├── api/              # Serverless backend APIs
-│   ├── console/          # Admin/Studio route boundaries
+│   ├── studio/           # Embedded Sanity Studio
 │   └── globals.css       # Core design system values
 ├── components/           # Reusable modular React components
 │   ├── ui/               # shadcn/ui generic primitives
@@ -146,12 +160,12 @@ Your certifications are managed at the edge. To update them:
 │   ├── blog/             # Complex localized blog primitives
 │   └── contact/          # Client-bound reactive forms
 ├── lib/                  # Generic utilities and schemas
-│   ├── constants.ts      # Certs, Social links, Constants
+│   ├── constants.ts      # Navigation, social links, fallback texts, seed data
 │   └── utils.ts          # Generic system utilities (Tailwind merges)
 ├── sanity/               # Headless CMS Core Directory
-│   ├── schemaTypes/      # Schema schemas and datastores
+│   ├── schemas/          # Content types shown in Studio
 │   └── lib/              # Client SDK binding and GROQ queries
-├── scripts/              # Independent Node modules (seed scripts)
+├── scripts/              # Cleanup and migration scripts
 ├── tailwind.config.ts    # Deep CSS theme configuration
 └── docker-compose.yml    # Enterprise application orchestration
 ```
