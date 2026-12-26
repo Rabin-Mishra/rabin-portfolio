@@ -59,7 +59,7 @@ export function ContactForm() {
           <CheckCircle2 className="w-8 h-8 text-green-500" />
         </div>
         <h3 className="text-2xl font-bold mb-2">Message Sent!</h3>
-        <p className="text-textMuted mb-8">Thank you for reaching out. I'll get back to you within 24 hours.</p>
+        <p className="text-textMuted mb-8">Thank you for reaching out. I&apos;ll get back to you within 24 hours.</p>
         <Button onClick={() => setStatus("idle")} variant="outline" className="rounded-full">
           Send Another Message
         </Button>
