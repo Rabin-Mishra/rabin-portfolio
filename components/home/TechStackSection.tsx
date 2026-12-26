@@ -2,14 +2,16 @@
 
 import { motion } from "framer-motion";
 import { SKILLS } from "@/lib/constants";
-import { SanitySkill } from "@/lib/types";
+import { pageText } from "@/lib/pageText";
+import { SanitySiteConfig, SanitySkill } from "@/lib/types";
 import { urlForImage } from "@/sanity/lib/image";
 
 interface TechStackSectionProps {
   skills?: SanitySkill[] | null;
+  config?: SanitySiteConfig | null;
 }
 
-export function TechStackSection({ skills }: TechStackSectionProps) {
+export function TechStackSection({ skills, config }: TechStackSectionProps) {
   const activeSkills = skills && skills.length > 0 ? skills : SKILLS;
   return (
     <section className="py-24 bg-surface border-y border-border">
@@ -20,9 +22,9 @@ export function TechStackSection({ skills }: TechStackSectionProps) {
           viewport={{ once: true, margin: "-100px" }}
           className="text-center mb-16"
         >
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Tools & Technologies</h2>
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">{pageText(config, "techStackHeading")}</h2>
           <p className="text-textMuted max-w-2xl mx-auto">
-            My core arsenal for building, deploying, and managing modern infrastructure.
+            {pageText(config, "techStackIntro")}
           </p>
         </motion.div>
 

@@ -38,6 +38,23 @@ export const SITE_CONFIG = {
   email: "rabin@rabinmishra.com.np",
 };
 
+/** Shown on the About page until the matching Site Configuration field is filled in Studio. */
+export const ABOUT_DEFAULTS = {
+  aboutHeading: "About Me",
+  skillsHeading: "Technical Prowess",
+  skillsIntro:
+    "A comprehensive breakdown of the tools and technologies I use to architect and deploy systems.",
+  experienceHeading: "Work Experience",
+  educationHeading: "Education",
+  certificationsHeading: "Certifications",
+  certificationsIntro:
+    "Continuous learning is part of the job. Validated skills across multiple platforms.",
+  resumeHeading: "Get My Resume",
+  resumeIntro:
+    "Download my full resume to learn more about my experience, skills, certifications, and projects.",
+  credlyUrl: "https://www.credly.com/users/rabin-mishra/badges#credly",
+};
+
 export const CERTIFICATIONS: Certificate[] = [
   { name: "Certificate for Registered Engineers", issuer: "Nepal Engineering Council", issuedDate: "January 2026", credentialId: "97236", credentialUrl: "" },
   { name: "Introduction To Linux", issuer: "The Linux Foundation", issuedDate: "June 2025", credentialId: "LF9p1v3saheh", credentialUrl: "" },

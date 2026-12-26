@@ -6,9 +6,10 @@ import { getFeaturedProjects } from "@/sanity/lib/queries";
 import { urlForImage } from "@/sanity/lib/image";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
-import { SanityProject } from "@/lib/types";
+import { pageText } from "@/lib/pageText";
+import { SanityProject, SanitySiteConfig } from "@/lib/types";
 
-export async function FeaturedProjectsSection() {
+export async function FeaturedProjectsSection({ config }: { config?: SanitySiteConfig | null }) {
   const projects = await client.fetch<SanityProject[]>(getFeaturedProjects);
 
   return (
@@ -16,9 +17,9 @@ export async function FeaturedProjectsSection() {
       <div className="container mx-auto px-4 md:px-8">
         <div className="flex justify-between items-end mb-12">
           <div>
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Featured Projects</h2>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">{pageText(config, "featuredProjectsHeading")}</h2>
             <p className="text-textMuted max-w-2xl">
-              Real-world implementation of cloud platforms, CI/CD, and scalable architectures.
+              {pageText(config, "featuredProjectsIntro")}
             </p>
           </div>
         </div>
@@ -41,12 +42,12 @@ export async function FeaturedProjectsSection() {
                 )}
               </Link>
               <div className="p-5 flex flex-col flex-1">
-                <h3 className="text-lg font-bold mb-2 hover:text-primary transition-colors line-clamp-2 min-h-[3rem] flex items-center">
+                <h3 className="text-lg font-bold mb-2 hover:text-primary transition-colors line-clamp-2 min-h-[3.5rem]" title={project.title}>
                   <Link href={`/projects/${project.slug}`}>
                     {project.title}
                   </Link>
                 </h3>
-                <p className="text-textMuted text-xs mb-4 flex-1 line-clamp-3 leading-relaxed">
+                <p className="text-textMuted text-xs mb-4 line-clamp-3 leading-relaxed" title={project.description}>
                   {project.description}
                 </p>
                 

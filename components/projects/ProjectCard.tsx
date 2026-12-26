@@ -37,13 +37,13 @@ export function ProjectCard({ project }: { project: SanityProject }) {
       </Link>
       
       <CardContent className="p-5 flex flex-col flex-1">
-        <h3 className="text-lg font-bold mb-2 text-textPrimary hover:text-primary transition-colors line-clamp-2 min-h-[3rem] flex items-center">
+        <h3 className="text-lg font-bold mb-2 text-textPrimary hover:text-primary transition-colors line-clamp-2 min-h-[3.5rem]" title={project.title}>
           <Link href={`/projects/${project.slug}`}>
             {project.title}
           </Link>
         </h3>
         
-        <p className="text-textMuted text-xs mb-4 flex-1 line-clamp-3 leading-relaxed">
+        <p className="text-textMuted text-xs mb-4 line-clamp-3 leading-relaxed" title={project.description}>
           {project.description}
         </p>
         

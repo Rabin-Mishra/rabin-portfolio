@@ -1,8 +1,14 @@
 import { createClient } from '@sanity/client';
+import { requireConfirmation } from '../scripts/confirm-destructive';
+
+const dataset = requireConfirmation('seed', [
+  'DELETE every document of type: post, project, category, author',
+  'create sample documents: 1 author, 4 categories, 5 projects, 3 posts',
+]);
 
 const client = createClient({
   projectId: 'u6l38s23',
-  dataset: 'production',
+  dataset,
   useCdn: false,
   apiVersion: '2024-01-01',
   token: process.env.SANITY_TOKEN
@@ -89,6 +95,11 @@ async function seed() {
     const existingProjects = await client.fetch('*[_type == "project"]._id');
     const existingCategories = await client.fetch('*[_type == "category"]._id');
     const existingAuthors = await client.fetch('*[_type == "author"]._id');
+
+    console.log(
+      `Deleting from "${dataset}": ${existingPosts.length} posts, ${existingProjects.length} projects, ` +
+        `${existingCategories.length} categories, ${existingAuthors.length} authors`
+    );
 
     for (const id of [...existingPosts, ...existingProjects, ...existingCategories, ...existingAuthors]) {
       await client.delete(id);

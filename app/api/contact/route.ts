@@ -2,11 +2,17 @@ import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { z } from "zod";
 
-const apiKey = process.env.RESEND_API_KEY;
-if (!apiKey) {
-  console.warn("Warning: RESEND_API_KEY environment variable is missing.");
+const DEFAULT_FROM = "Portfolio Contact <onboarding@resend.dev>";
+
+// Visitor input is placed inside an HTML email, so it must not be read as markup.
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
-const resend = new Resend(apiKey);
 
 const contactSchema = z.object({
   name: z.string().min(2, "Name is too short"),
@@ -15,7 +21,10 @@ const contactSchema = z.object({
   message: z.string().min(10, "Message must be at least 10 characters"),
 });
 
-// Simple in-memory rate limiting map (IP -> { count, windowStart })
+// Simple in-memory rate limiting map (IP -> { count, windowStart }).
+// Limitation: the map lives in one server instance. It resets on every deploy or
+// cold start and is not shared between Vercel instances, so it slows down casual
+// abuse but is not a hard limit. A shared store (e.g. Redis) would be needed for that.
 const rateLimitMap = new Map<string, { count: number; windowStart: number }>();
 const RATE_LIMIT_WINDOW = 3600000; // 1 hour
 const MAX_REQUESTS = 3;
@@ -43,20 +52,28 @@ export async function POST(req: Request) {
     const body = await req.json();
     const validatedData = contactSchema.parse(body);
 
+    // Created per request so that builds do not need the key.
+    const apiKey = process.env.RESEND_API_KEY;
+    if (!apiKey) {
+      console.error("RESEND_API_KEY environment variable is missing.");
+      return NextResponse.json({ error: "Failed to send message" }, { status: 500 });
+    }
+    const resend = new Resend(apiKey);
+
     const { data, error } = await resend.emails.send({
-      from: "Portfolio Contact <onboarding@resend.dev>",
+      from: process.env.CONTACT_FROM_EMAIL || DEFAULT_FROM,
       to: "rabin@rabinmishra.com.np",
       subject: `[Portfolio Contact] ${validatedData.subject} from ${validatedData.name}`,
       reply_to: validatedData.email,
       html: `
         <div style="font-family: sans-serif; padding: 20px;">
           <h2>New message from your portfolio</h2>
-          <p><strong>Name:</strong> ${validatedData.name}</p>
-          <p><strong>Email:</strong> ${validatedData.email}</p>
-          <p><strong>Subject:</strong> ${validatedData.subject}</p>
+          <p><strong>Name:</strong> ${escapeHtml(validatedData.name)}</p>
+          <p><strong>Email:</strong> ${escapeHtml(validatedData.email)}</p>
+          <p><strong>Subject:</strong> ${escapeHtml(validatedData.subject)}</p>
           <hr />
           <p><strong>Message:</strong></p>
-          <p style="white-space: pre-wrap;">${validatedData.message}</p>
+          <p style="white-space: pre-wrap;">${escapeHtml(validatedData.message)}</p>
         </div>
       `,
     });

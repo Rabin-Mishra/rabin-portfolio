@@ -14,7 +14,13 @@ const CATEGORY_MAP: Record<string, { icon: any; color: string }> = {
   "Dev & Tools": { icon: Wrench, color: "text-purple-500" },
 };
 
-export function SkillsGridClient({ skills }: { skills: SanitySkill[] }) {
+interface SkillsGridClientProps {
+  skills: SanitySkill[];
+  heading: string;
+  intro: string;
+}
+
+export function SkillsGridClient({ skills, heading, intro }: SkillsGridClientProps) {
   if (!skills || skills.length === 0) return null;
 
   // Group skills by category based on Sanity response
@@ -30,9 +36,9 @@ export function SkillsGridClient({ skills }: { skills: SanitySkill[] }) {
     <section className="py-20 bg-surface border-y border-border">
       <div className="container mx-auto px-4 md:px-8">
         <div className="mb-12">
-          <h2 className="text-3xl font-bold mb-4">Technical Prowess</h2>
+          <h2 className="text-3xl font-bold mb-4">{heading}</h2>
           <p className="text-textMuted max-w-2xl">
-            A comprehensive breakdown of the tools and technologies I use to architect and deploy systems.
+            {intro}
           </p>
         </div>
 

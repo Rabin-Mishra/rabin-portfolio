@@ -132,6 +132,19 @@ export const getAllCategories = groq`
   }
 `;
 
+/** Categories that have at least one published post, in button order. */
+export const getBlogCategories = groq`
+  *[_type == "category" && count(*[_type == "post" && category._ref == ^._id]) > 0]
+    | order(coalesce(order, 9999) asc, lower(title) asc) {
+    "id": _id,
+    title,
+    "slug": slug.current,
+    color,
+    description,
+    "postCount": count(*[_type == "post" && category._ref == ^._id])
+  }
+`;
+
 export const getEducation = groq`
   *[_type == "education"] | order(startDate desc) {
     _id,
@@ -143,7 +156,8 @@ export const getEducation = groq`
     isCurrent,
     gpa,
     description,
-    institutionLogo
+    institutionLogo,
+    websiteUrl
   }
 `;
 
@@ -196,12 +210,53 @@ export const getSiteConfig = groq`
     projectsTitle,
     projectsDescription,
     blogTitle,
-    blogDescription
+    blogDescription,
+    aboutHeading,
+    skillsHeading,
+    skillsIntro,
+    experienceHeading,
+    experienceIntro,
+    educationHeading,
+    educationIntro,
+    certificationsHeading,
+    certificationsIntro,
+    resumeHeading,
+    resumeIntro,
+    credlyUrl,
+    techStackHeading,
+    techStackIntro,
+    featuredProjectsHeading,
+    featuredProjectsIntro,
+    latestPostsHeading,
+    latestPostsIntro,
+    featuredPublicationsHeading,
+    featuredPublicationsIntro,
+    publicationsLabel,
+    publicationsTitle,
+    publicationsDescription,
+    publicationsTile1Title,
+    publicationsTile1Text,
+    publicationsTile2Title,
+    publicationsTile2Text,
+    blogLabel,
+    blogTile1Title,
+    blogTile1Text,
+    blogTile2Title,
+    blogTile2Text,
+    authorCardLabel,
+    authorCardRole,
+    authorCardBio,
+    homeMetaDescription,
+    aboutMetaDescription,
+    projectsMetaDescription,
+    publicationsMetaDescription,
+    blogMetaDescription,
+    contactMetaDescription
   }
 `;
 
 export const getWorkExperience = groq`
-  *[_type == "workExperience"] | order(startDate desc) {
+  *[_type == "workExperience"] | order(coalesce(order, 9999) asc, startDate desc) {
     _id,
     company,
     role,
@@ -209,7 +264,11 @@ export const getWorkExperience = groq`
     endDate,
     isCurrent,
     description,
-    techUsed
+    techUsed,
+    location,
+    logo,
+    websiteUrl,
+    order
   }
 `;
 

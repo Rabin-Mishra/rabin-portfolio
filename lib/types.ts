@@ -35,6 +35,12 @@ export interface SanityCategory {
   color: string;
 }
 
+export interface SanityBlogCategory extends SanityCategory {
+  id: string;
+  description?: string;
+  postCount: number;
+}
+
 export interface SanityAuthor {
   id: string;
   name: string;
@@ -81,6 +87,7 @@ export interface SanityEducation {
   description?: string;
   institutionLogo?: any;
   logoUrl?: string;
+  websiteUrl?: string;
 }
 
 export interface SanityCertification {
@@ -134,6 +141,47 @@ export interface SanitySiteConfig {
   projectsDescription?: string;
   blogTitle?: string;
   blogDescription?: string;
+  aboutHeading?: string;
+  skillsHeading?: string;
+  skillsIntro?: string;
+  experienceHeading?: string;
+  experienceIntro?: string;
+  educationHeading?: string;
+  educationIntro?: string;
+  certificationsHeading?: string;
+  certificationsIntro?: string;
+  resumeHeading?: string;
+  resumeIntro?: string;
+  credlyUrl?: string;
+  techStackHeading?: string;
+  techStackIntro?: string;
+  featuredProjectsHeading?: string;
+  featuredProjectsIntro?: string;
+  latestPostsHeading?: string;
+  latestPostsIntro?: string;
+  featuredPublicationsHeading?: string;
+  featuredPublicationsIntro?: string;
+  publicationsLabel?: string;
+  publicationsTitle?: string;
+  publicationsDescription?: string;
+  publicationsTile1Title?: string;
+  publicationsTile1Text?: string;
+  publicationsTile2Title?: string;
+  publicationsTile2Text?: string;
+  blogLabel?: string;
+  blogTile1Title?: string;
+  blogTile1Text?: string;
+  blogTile2Title?: string;
+  blogTile2Text?: string;
+  authorCardLabel?: string;
+  authorCardRole?: string;
+  authorCardBio?: string;
+  homeMetaDescription?: string;
+  aboutMetaDescription?: string;
+  projectsMetaDescription?: string;
+  publicationsMetaDescription?: string;
+  blogMetaDescription?: string;
+  contactMetaDescription?: string;
 }
 
 export interface SanityWorkExperience {
@@ -145,6 +193,11 @@ export interface SanityWorkExperience {
   isCurrent: boolean;
   description?: string;
   techUsed?: string[];
+  location?: string;
+  logo?: any;
+  logoUrl?: string;
+  websiteUrl?: string;
+  order?: number;
 }
 
 export interface SanityPublication {

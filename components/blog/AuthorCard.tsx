@@ -1,7 +1,13 @@
 import { Github, Linkedin, Award } from "lucide-react";
-import { SOCIAL_LINKS } from "@/lib/constants";
+import { ABOUT_DEFAULTS, SITE_CONFIG, SOCIAL_LINKS } from "@/lib/constants";
+import { pageText } from "@/lib/pageText";
+import { SanitySiteConfig } from "@/lib/types";
+import { client } from "@/sanity/lib/client";
+import { getSiteConfig } from "@/sanity/lib/queries";
 
-export function AuthorCard() {
+export async function AuthorCard() {
+  const config = await client.fetch<SanitySiteConfig | null>(getSiteConfig);
+
   return (
     <div className="relative my-14 overflow-hidden rounded-[30px] border border-border/70 bg-[radial-gradient(circle_at_top_left,rgba(59,130,246,0.12),transparent_38%),linear-gradient(180deg,rgba(248,250,252,0.95),rgba(241,245,249,0.92))] p-6 shadow-[0_24px_80px_-56px_rgba(15,23,42,0.45)] md:p-8">
       <div className="flex flex-col items-center gap-6 sm:flex-row sm:items-start">
@@ -10,31 +16,29 @@ export function AuthorCard() {
         </div>
         <div className="flex-1 text-center sm:text-left">
           <p className="mb-2 text-xs font-semibold uppercase tracking-[0.24em] text-textMuted">
-            About the author
+            {pageText(config, "authorCardLabel")}
           </p>
           <h4 className="font-editorial text-3xl font-semibold text-textPrimary">
-            Rabin Mishra
+            {config?.ownerName || SITE_CONFIG.author}
           </h4>
           <p className="mt-2 text-sm font-medium text-primary">
-            IT Engineer and DevOps-focused builder
+            {pageText(config, "authorCardRole")}
           </p>
           <p className="mt-4 max-w-2xl text-sm leading-7 text-textMuted">
-            I write about resilient infrastructure, practical automation, and the lessons that
-            come from shipping systems in the real world. The goal is simple: make complex
-            implementation details feel approachable and useful.
+            {pageText(config, "authorCardBio")}
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-4 sm:justify-start">
             <div className="flex items-center gap-4">
-              <a href={SOCIAL_LINKS.github} target="_blank" rel="noopener noreferrer" className="rounded-full border border-border bg-background/80 p-2 text-textMuted transition-colors hover:bg-surface hover:text-textPrimary">
+              <a href={config?.githubUrl || SOCIAL_LINKS.github} target="_blank" rel="noopener noreferrer" className="rounded-full border border-border bg-background/80 p-2 text-textMuted transition-colors hover:bg-surface hover:text-textPrimary">
                 <Github className="w-4 h-4" />
               </a>
-              <a href={SOCIAL_LINKS.linkedin} target="_blank" rel="noopener noreferrer" className="rounded-full border border-border bg-background/80 p-2 text-textMuted transition-colors hover:bg-surface hover:text-primary">
+              <a href={config?.linkedinUrl || SOCIAL_LINKS.linkedin} target="_blank" rel="noopener noreferrer" className="rounded-full border border-border bg-background/80 p-2 text-textMuted transition-colors hover:bg-surface hover:text-primary">
                 <Linkedin className="w-4 h-4" />
               </a>
             </div>
             
             <a 
-              href="https://www.credly.com/users/rabin-mishra/badges#credly" 
+              href={config?.credlyUrl || ABOUT_DEFAULTS.credlyUrl} 
               target="_blank" 
               rel="noopener noreferrer" 
               className="flex items-center gap-2 rounded-full border border-border bg-background/80 px-3 py-1.5 text-xs font-medium text-textMuted transition-colors hover:border-primary/30 hover:bg-primary/5 hover:text-primary sm:ml-auto"

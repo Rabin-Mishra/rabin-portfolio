@@ -17,6 +17,7 @@ export async function PreviewBanner() {
       <span>Preview Mode Active</span>
       <Link
         href="/api/draft/disable"
+        prefetch={false}
         className="rounded bg-yellow-600 px-2.5 py-1 text-xs text-white hover:bg-yellow-500 transition-colors"
       >
         Exit Preview

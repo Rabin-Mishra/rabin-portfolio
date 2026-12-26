@@ -1,12 +1,18 @@
 import { createClient } from "@sanity/client";
 import { CERTIFICATIONS, SKILLS, SITE_CONFIG } from "../lib/constants";
 import dotenv from "dotenv";
+import { requireConfirmation } from "../scripts/confirm-destructive";
+
+const dataset = requireConfirmation("seed:extended", [
+  "OVERWRITE the siteConfig document (every field not in the seed data is lost)",
+  "create education, certification and skill documents (duplicates if they already exist)",
+]);
 
 dotenv.config({ path: ".env.local" });
 
 const client = createClient({
   projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID,
-  dataset: process.env.NEXT_PUBLIC_SANITY_DATASET || "production",
+  dataset,
   useCdn: false,
   apiVersion: "2024-01-01",
   token: process.env.SANITY_API_TOKEN,

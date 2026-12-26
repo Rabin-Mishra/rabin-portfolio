@@ -1,13 +1,22 @@
 import { Metadata } from "next";
 import { client } from "@/sanity/lib/client";
+import { pageText } from "@/lib/pageText";
 import { SanityProject, SanitySiteConfig } from "@/lib/types";
 import { ProjectGrid } from "@/components/projects/ProjectGrid";
 import { getSiteConfig } from "@/sanity/lib/queries";
 
-export const metadata: Metadata = {
-  title: "Projects | Rabin Mishra",
-  description: "Explore my latest cloud infrastructure, CI/CD pipelines, and software development projects.",
-};
+// Refresh from Sanity at most every 5 minutes; the /api/revalidate webhook does it at once.
+export const revalidate = 300;
+
+export async function generateMetadata(): Promise<Metadata> {
+  const config = await client.fetch<SanitySiteConfig | null>(getSiteConfig);
+
+  return {
+    title: "Projects",
+    alternates: { canonical: "/projects" },
+    description: pageText(config, "projectsMetaDescription"),
+  };
+}
 
 const getProjectsQuery = `*[_type == "project"] | order(featured desc, order asc) {
   "id": _id, title, "slug": slug.current, description, techStack, githubUrl, liveUrl, coverImage, featured, order

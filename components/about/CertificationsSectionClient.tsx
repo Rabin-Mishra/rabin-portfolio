@@ -15,7 +15,14 @@ const GROUPS = [
   { id: "Other", label: "Other" },
 ];
 
-export function CertificationsSectionClient({ certs }: { certs: SanityCertification[] }) {
+interface CertificationsSectionClientProps {
+  certs: SanityCertification[];
+  heading: string;
+  intro: string;
+  credlyUrl: string;
+}
+
+export function CertificationsSectionClient({ certs, heading, intro, credlyUrl }: CertificationsSectionClientProps) {
   const [activeTab, setActiveTab] = useState(GROUPS[0].id);
 
   if (!certs || certs.length === 0) return null;
@@ -30,14 +37,14 @@ export function CertificationsSectionClient({ certs }: { certs: SanityCertificat
           <div>
             <h2 className="text-3xl font-bold mb-4 flex items-center gap-3">
               <Award className="w-8 h-8 text-primary" />
-              Certifications ({certs.length}+)
+              {heading} ({certs.length})
             </h2>
             <p className="text-textMuted max-w-2xl">
-              Continuous learning is part of the job. Validated skills across multiple platforms.
+              {intro}
             </p>
           </div>
           <a 
-            href="https://www.credly.com/users/rabin-mishra/badges#credly" 
+            href={credlyUrl} 
             target="_blank" 
             rel="noopener noreferrer" 
             className="flex shrink-0 items-center gap-2 rounded-full border border-border bg-background/80 px-4 py-2 text-sm font-medium text-textMuted transition-colors hover:border-primary/30 hover:bg-primary/5 hover:text-primary"

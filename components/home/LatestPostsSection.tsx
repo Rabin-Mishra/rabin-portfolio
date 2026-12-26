@@ -6,10 +6,12 @@ import { getLatestPosts } from "@/sanity/lib/queries";
 import { urlForImage } from "@/sanity/lib/image";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
-import { SanityPost } from "@/lib/types";
+import { pageText } from "@/lib/pageText";
+import { SanityPost, SanitySiteConfig } from "@/lib/types";
+import { categoryColorStyle } from "@/lib/categories";
 import { formatDate } from "@/lib/utils";
 
-export async function LatestPostsSection() {
+export async function LatestPostsSection({ config }: { config?: SanitySiteConfig | null }) {
   const posts = await client.fetch<Omit<SanityPost, 'body' | 'relatedPosts'>[]>(getLatestPosts(4));
 
   return (
@@ -17,9 +19,9 @@ export async function LatestPostsSection() {
       <div className="container mx-auto px-4 md:px-8">
         <div className="flex justify-between items-end mb-12">
           <div>
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Latest from the Blog</h2>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">{pageText(config, "latestPostsHeading")}</h2>
             <p className="text-textMuted max-w-2xl">
-              Insights, tutorials, and practical guides on DevOps and Cloud.
+              {pageText(config, "latestPostsIntro")}
             </p>
           </div>
         </div>
@@ -42,7 +44,7 @@ export async function LatestPostsSection() {
                 )}
                 {post.category && (
                   <div className="absolute top-4 left-4 z-10">
-                    <Badge className="shadow-lg backdrop-blur-sm bg-background/80 text-primary hover:bg-background/90 border-transparent border">
+                    <Badge style={categoryColorStyle(post.category.color)} className="shadow-lg backdrop-blur-sm bg-background/80 text-primary hover:bg-background/90 border-transparent border">
                       {post.category.title}
                     </Badge>
                   </div>
@@ -53,10 +55,10 @@ export async function LatestPostsSection() {
                   <span className="flex items-center gap-1"><Calendar className="w-3 h-3"/> {formatDate(post.publishedAt)}</span>
                   <span className="flex items-center gap-1"><Clock className="w-3 h-3"/> {post.readTime || 5} min read</span>
                 </div>
-                <h3 className="text-xl font-bold mb-3 group-hover:text-primary transition-colors line-clamp-2">
+                <h3 className="text-xl font-bold mb-3 group-hover:text-primary transition-colors line-clamp-2" title={post.title}>
                   {post.title}
                 </h3>
-                <p className="text-textMuted text-sm mb-6 line-clamp-3">
+                <p className="text-textMuted text-sm mb-6 line-clamp-3" title={post.excerpt}>
                   {post.excerpt}
                 </p>
                 <div className="mt-auto text-primary text-sm font-semibold flex items-center gap-1 group-hover:gap-2 transition-all">

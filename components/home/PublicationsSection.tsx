@@ -4,9 +4,10 @@ import { client } from "@/sanity/lib/client";
 import { getFeaturedPublications } from "@/sanity/lib/queries";
 import { Button } from "@/components/ui/Button";
 import { Card, CardContent } from "@/components/ui/Card";
-import { SanityPublication } from "@/lib/types";
+import { pageText } from "@/lib/pageText";
+import { SanityPublication, SanitySiteConfig } from "@/lib/types";
 
-export async function PublicationsSection() {
+export async function PublicationsSection({ config }: { config?: SanitySiteConfig | null }) {
   const publications = await client.fetch<SanityPublication[]>(getFeaturedPublications);
 
   if (!publications || publications.length === 0) return null;
@@ -18,10 +19,10 @@ export async function PublicationsSection() {
           <div>
             <h2 className="text-3xl md:text-4xl font-bold mb-4 flex items-center gap-3">
               <BookOpen className="w-8 h-8 text-primary" />
-              Featured Publications
+              {pageText(config, "featuredPublicationsHeading")}
             </h2>
             <p className="text-textMuted max-w-2xl">
-              Research papers, academic publications, and technical documents I have authored or co-authored.
+              {pageText(config, "featuredPublicationsIntro")}
             </p>
           </div>
         </div>

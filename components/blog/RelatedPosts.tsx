@@ -5,7 +5,7 @@ import { BlogCard } from "./BlogCard";
 export async function RelatedPosts({ categoryId, currentPostId }: { categoryId: string, currentPostId: string }) {
   const query = `*[_type == "post" && _id != $currentPostId && category._ref == $categoryId] | order(publishedAt desc)[0...3] {
     "id": _id, title, "slug": slug.current, excerpt, publishedAt, readTime, coverImage, tags,
-    category->{title, slug, color}
+    category->{title, "slug": slug.current, color}
   }`;
   
   const posts = await client.fetch<SanityPost[]>(query, { currentPostId, categoryId });
