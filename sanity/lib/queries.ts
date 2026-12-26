@@ -202,7 +202,7 @@ export const getSiteConfig = groq`
 `;
 
 export const getWorkExperience = groq`
-  *[_type == "workExperience"] | order(startDate desc) {
+  *[_type == "workExperience"] | order(coalesce(order, 9999) asc, startDate desc) {
     _id,
     company,
     role,
@@ -210,7 +210,11 @@ export const getWorkExperience = groq`
     endDate,
     isCurrent,
     description,
-    techUsed
+    techUsed,
+    location,
+    logo,
+    websiteUrl,
+    order
   }
 `;
 

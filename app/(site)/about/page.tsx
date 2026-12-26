@@ -1,5 +1,6 @@
 import { AboutHero } from "@/components/about/AboutHero";
 import { SkillsGrid } from "@/components/about/SkillsGrid";
+import { WorkExperienceTimeline } from "@/components/about/WorkExperienceTimeline";
 import { EducationTimeline } from "@/components/about/EducationTimeline";
 import { CertificationsSection } from "@/components/about/CertificationsSection";
 import { ResumeDownloadSection } from "@/components/about/ResumeDownloadSection";
@@ -19,6 +20,7 @@ export default async function AboutPage() {
     <>
       <AboutHero config={config} />
       <SkillsGrid />
+      <WorkExperienceTimeline />
       <EducationTimeline />
       <CertificationsSection />
       <ResumeDownloadSection resumeUrl={config?.resumeFileUrl} />

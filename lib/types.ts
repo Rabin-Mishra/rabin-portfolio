@@ -146,6 +146,11 @@ export interface SanityWorkExperience {
   isCurrent: boolean;
   description?: string;
   techUsed?: string[];
+  location?: string;
+  logo?: any;
+  logoUrl?: string;
+  websiteUrl?: string;
+  order?: number;
 }
 
 export interface SanityPublication {
