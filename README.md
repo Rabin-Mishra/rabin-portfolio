@@ -118,7 +118,7 @@ Open `/studio`, edit a document and press **Publish**. The site updates by itsel
 
 | Document type | What it controls |
 | :--- | :--- |
-| **Site Configuration** | Name, bio, contact details, profile photo, resume, hero roles, terminal lines and stats. Also the headings and intros of the Projects, Blog and Contact pages and of every About page section, the Credly link and the social sharing image. Fields are grouped by page |
+| **Site Configuration** | Name, bio, contact details, profile photo, resume, hero roles, terminal lines and stats. Also the headings and intros of every page and section, the tiles on the Blog and Publications pages, the author card, the search description of each page, the Credly link and the social sharing image. Fields are grouped by page, and an empty field keeps the built-in text |
 | **Work Experience** | The Work Experience section on `/about`: role, company, dates, location, logo, website and tech badges. In the description, start a line with `•` or `-` for a bullet point |
 | **Education** | The Education timeline on `/about`, including logo and website |
 | **Certification** | The certification cards and their count on `/about` |

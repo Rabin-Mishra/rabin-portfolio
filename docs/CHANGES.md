@@ -21,8 +21,10 @@ Nothing has been pushed, merged or deployed, and nothing was written to Sanity.
    | Pokhara University | Pokhara University logo |
    | Kathmandu Model Secondary School | Kathmandu Model College logo |
 
-3. **Optional fields:** website URL (both types), location and display order (Work Experience), and the *About page* group in Site Configuration (headings, intros, Credly link).
-4. **Categories:** set *Display Order*, *Description* and, if you like, *Color* (a hex code). Only SadServers and Linux Recovery have a colour today. Without an order the buttons are alphabetical.
+3. **Optional fields:** website URL (both types), location and display order (Work Experience), and the page texts in Site Configuration: headings, intros, tiles, author card and search descriptions, grouped by page. Empty fields keep the current text.
+4. **Homepage Stats Counters** (Site Configuration > Home page): the built-in "18+ Certifications" shows until you fill this in, while `/about` says 19.
+5. **Social image** (*Open Graph Image Fallback* under *SEO & sharing*): optional. Upload at least 1200 x 630 pixels; other shapes are cropped to that.
+6. **Categories:** set *Display Order*, *Description* and, if you like, *Color* (a hex code). Only SadServers and Linux Recovery have a colour today. Without an order the buttons are alphabetical.
 
 ### In Vercel (Settings > Environment Variables, then redeploy)
 
@@ -82,7 +84,19 @@ Updated with every commit. All new fields are optional, live in **Site Configura
 | Publications and blog headers | *Publications page* group: label, title, description and two tiles. *Blog page* group: label and two tiles | Same checks; page text identical |
 | Author card | *Blog page* group: label, role and short bio. Name, GitHub and LinkedIn now come from Site Configuration; the LinkedIn link was an older hard-coded address | Same checks; card compared with the previous version, only the LinkedIn address differs |
 | Search descriptions | One field per page, shown in that page's group and under *SEO & sharing*. The existing *Meta Description* field, which nothing used, now sets the social sharing text | Same checks; titles and meta tags identical |
-<!-- follow-up-end -->
+| Clearer Studio section names | The collapsible sections now start with the page name | Schema has no problems; Site Configuration opened in Studio (simulated sign-in, writes blocked) shows all new fields |
+
+The four behaviours that were untested, checked on the production build. A local server answered the site's own queries from a copy of the public content with the changes below; Sanity was not contacted.
+
+| Behaviour | Result |
+|---|---|
+| Work Experience display order | Giving the oldest job order 1 moves it to the top; the others stay newest first. Without numbers: newest first |
+| Category display order | SadServers 1 and System Design 2 come first, the rest alphabetically. Without numbers: alphabetical |
+| Category description | Shown between the buttons and the posts at 375 px and 1280 px, line breaks kept, no sideways scrolling. Also shown when a search finds nothing; not shown for All or other categories |
+| No Work Experience entries | The whole section disappears; the rest of `/about` is unaffected |
+| Custom social image | Used for Open Graph and Twitter on all six main pages and a blog post, at 1200 x 630, and the image loads. `/og` is used when it is empty |
+| Every new text field | All 41 editable texts (28 page texts, 13 from the About page and site description) reached the site when filled in |
+
 
 ## Decisions
 
@@ -126,8 +140,8 @@ Two things you may notice: `next lint` prints a deprecation notice (it is remove
 
 ## Recommendations (not done)
 
-- **Text that is still in the code:** home page section headings, the `/publications` heading and intro, the "Medium" and "Sanity" tiles on `/blog`, the author card text and the page meta descriptions.
-- **Home page statistics** are not set in Site Configuration, so the built-in "18+ Certifications" shows there while `/about` says 19. Fill in *Homepage Stats Counters* to fix it.
+- **Text that is still in the code:** browser-tab titles, menu and button labels, form labels, certification tab names, the byline in article headers and the footer line.
+- **Author card:** no published post shows it today, because all 17 are full HTML documents, which skip it. It appears on posts written in the editor.
 - **Colour classes that do nothing.** Tailwind classes such as `bg-primary/10` and `bg-surface-2` produce no CSS here, so some intended tints are missing across the site.
 - **`dist/` folder:** remove this committed build output. It still contains the old preview secret, which no longer works unless `SANITY_PREVIEW_SECRET` was set to that same value.
 - **Other `npm audit` findings:** 66 remain. The 3 critical ones (`cross-spawn`, `decompress`, `vite`) come in through Sanity's command-line and build tools. `npm audit fix` can resolve some of them; others need major upgrades (Sanity, Resend, Zod).
@@ -138,9 +152,14 @@ Two things you may notice: `next lint` prints a deprecation notice (it is remove
 
 ## Commits
 
-`git log --oneline main..HEAD`, newest first, before the commit that adds this file:
+`git log --oneline main..HEAD`, newest first, before the last commit:
 
 ```
+3b53d5e feat(seo): make page search descriptions editable in Studio
+0accfda feat(blog): make the author card editable in Studio
+5cc5ed2 feat: make the Publications header and blog tiles editable in Studio
+562487c feat(home): make section headings and intros editable in Studio
+a221e45 docs: add CHANGES.md with verification results and manual steps
 10008ec fix(ui): keep category buttons inside the mobile layout and stop cropping wide logos
 39db236 docs: correct README and DOCUMENTATION and explain editing content in Studio
 8c9a161 ci: run checks only and add a minimal ESLint config
