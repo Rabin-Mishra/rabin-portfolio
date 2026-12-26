@@ -1,15 +1,6 @@
 import { createClient } from "@sanity/client";
 import dotenv from "dotenv";
-
-dotenv.config({ path: ".env.local" });
-
-const client = createClient({
-  projectId: "u6l38s23",
-  dataset: "production",
-  useCdn: false,
-  apiVersion: "2024-01-01",
-  token: process.env.SANITY_API_TOKEN,
-});
+import { requireConfirmation } from "./confirm-destructive";
 
 const DOCUMENT_TYPES = [
   "post",
@@ -22,6 +13,20 @@ const DOCUMENT_TYPES = [
   "siteConfig",
   "workExperience",
 ];
+
+const dataset = requireConfirmation("cleanup", [
+  `DELETE every document of type: ${DOCUMENT_TYPES.join(", ")}`,
+]);
+
+dotenv.config({ path: ".env.local" });
+
+const client = createClient({
+  projectId: "u6l38s23",
+  dataset,
+  useCdn: false,
+  apiVersion: "2024-01-01",
+  token: process.env.SANITY_API_TOKEN,
+});
 
 async function cleanup() {
   console.log("🧹 Starting Sanity cleanup...\n");
@@ -39,6 +44,8 @@ async function cleanup() {
       console.log(`  [${type}] — 0 documents found, skipping.`);
       continue;
     }
+
+    console.log(`  [${type}] — deleting ${docs.length} document(s) from "${dataset}"...`);
 
     // Delete each document
     let deletedCount = 0;
