@@ -42,7 +42,7 @@
     "framer-motion": "11.0.8",
     "isomorphic-dompurify": "^3.18.0",
     "lucide-react": "0.441.0",
-    "next": "15.2.8",
+    "next": "15.5.31",
     "next-sanity": "^9.4.3",
     "next-themes": "0.3.0",
     "postcss": "8.4.35",
