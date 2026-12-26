@@ -11,3 +11,7 @@ const imageBuilder = createImageUrlBuilder({
 export const urlForImage = (source: any) => {
   return imageBuilder?.image(source).auto("format").fit("max");
 };
+
+/** Small logo, twice the 56px it is displayed at so that it stays sharp. */
+export const logoUrlForImage = (source: any): string | undefined =>
+  source?.asset ? urlForImage(source).width(112).height(112).url() : undefined;

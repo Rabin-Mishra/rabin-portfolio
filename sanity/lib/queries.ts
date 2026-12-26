@@ -143,7 +143,8 @@ export const getEducation = groq`
     isCurrent,
     gpa,
     description,
-    institutionLogo
+    institutionLogo,
+    websiteUrl
   }
 `;
 

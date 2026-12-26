@@ -81,6 +81,7 @@ export interface SanityEducation {
   description?: string;
   institutionLogo?: any;
   logoUrl?: string;
+  websiteUrl?: string;
 }
 
 export interface SanityCertification {
