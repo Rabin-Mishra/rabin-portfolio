@@ -5,6 +5,9 @@ import { SanityPublication } from "@/lib/types";
 import { PublicationsList } from "@/components/publications/PublicationsList";
 import { getAllPublications } from "@/sanity/lib/queries";
 
+// Refresh from Sanity at most every 5 minutes; the /api/revalidate webhook does it at once.
+export const revalidate = 300;
+
 export const metadata: Metadata = {
   title: "Publications | Rabin Mishra",
   description: "Browse academic research papers, publications, and technical documents authored or co-authored by Rabin Mishra.",

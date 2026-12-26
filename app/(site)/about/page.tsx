@@ -9,6 +9,9 @@ import { getSiteConfig } from "@/sanity/lib/queries";
 import { ABOUT_DEFAULTS } from "@/lib/constants";
 import { SanitySiteConfig } from "@/lib/types";
 
+// Refresh from Sanity at most every 5 minutes; the /api/revalidate webhook does it at once.
+export const revalidate = 300;
+
 export const metadata = {
   title: "About Rabin Mishra",
   description: "Learn more about Rabin Mishra, an IT Engineer and DevOps enthusiast with 18+ certifications and a proven track record. Based in Kathmandu, Nepal.",

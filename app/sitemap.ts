@@ -1,6 +1,9 @@
 import { MetadataRoute } from 'next';
 import { client } from '@/sanity/lib/client';
 
+// Refresh from Sanity at most every 5 minutes; the /api/revalidate webhook does it at once.
+export const revalidate = 300;
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://rabinmishra.com.np';
 

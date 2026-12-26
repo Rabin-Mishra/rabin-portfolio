@@ -8,6 +8,9 @@ import { getClient } from "@/sanity/lib/client";
 import { getSiteConfig, getSkills } from "@/sanity/lib/queries";
 import { SanitySiteConfig, SanitySkill } from "@/lib/types";
 
+// Refresh from Sanity at most every 5 minutes; the /api/revalidate webhook does it at once.
+export const revalidate = 300;
+
 export const metadata = {
   title: "DevOps & Cloud Infrastructure Portfolio",
   description: "Fresh BE IT graduate passionate about automating infrastructure and cloud systems. Based in Kathmandu, Nepal.",

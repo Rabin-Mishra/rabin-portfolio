@@ -7,6 +7,9 @@ import { CategoryFilter } from "@/components/blog/CategoryFilter";
 import { BlogList } from "@/components/blog/BlogList";
 import { getBlogCategories, getSiteConfig } from "@/sanity/lib/queries";
 
+// Refresh from Sanity at most every 5 minutes; the /api/revalidate webhook does it at once.
+export const revalidate = 300;
+
 export const metadata: Metadata = {
   title: "DevOps & Cloud Blog | Rabin Mishra",
   description: "Read my latest articles, tutorials, and insights on AWS, Docker, Kubernetes, Terraform, and DevOps best practices.",
