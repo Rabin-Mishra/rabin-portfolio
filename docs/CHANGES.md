@@ -85,6 +85,7 @@ Updated with every commit. All new fields are optional, live in **Site Configura
 | Author card | *Blog page* group: label, role and short bio. Name, GitHub and LinkedIn now come from Site Configuration; the LinkedIn link was an older hard-coded address | Same checks; card compared with the previous version, only the LinkedIn address differs |
 | Search descriptions | One field per page, shown in that page's group and under *SEO & sharing*. The existing *Meta Description* field, which nothing used, now sets the social sharing text | Same checks; titles and meta tags identical |
 | Clearer Studio section names | The collapsible sections now start with the page name | Schema has no problems; Site Configuration opened in Studio (simulated sign-in, writes blocked) shows all new fields |
+| Card text and tags | Project and blog cards (list pages, home page and related articles): descriptions stop after exactly 3 whole lines, project titles after 2. The large first post on `/blog` also shows 3 description lines, but keeps its full title. Blog tags are separate chips, at most 4 plus "+N"; tags stored as one comma-separated text are split for display only. Hover text shows the full title, description or tag | Type-check, lint, build; every card on `/projects`, `/blog` and `/` measured in Chrome at 375, 640, 768, 1024, 1280 and 1440 px: whole lines, equal heights and aligned footers per row, no sideways scrolling. The site has no dark mode, so light only |
 
 The four behaviours that were untested, checked on the production build. A local server answered the site's own queries from a copy of the public content with the changes below; Sanity was not contacted.
 
@@ -140,6 +141,8 @@ Two things you may notice: `next lint` prints a deprecation notice (it is remove
 
 ## Recommendations (not done)
 
+- **Tags stored without commas:** five posts have all their tags as one text separated only by spaces, so they cannot be split safely and show as one shortened chip. In Studio, enter them as separate tags: AWS Authentication & Secure Access, AWS IAM Policy Structure & Elements, AWS IAM Policies & Permissions Evaluation, AWS Security Principles, and API Design.
+- **Tech stack of the Personal Portfolio project** is one comma-separated text, so it shows as one long chip. Enter each technology separately in Studio.
 - **Text that is still in the code:** browser-tab titles, menu and button labels, form labels, certification tab names, the byline in article headers and the footer line.
 - **Author card:** no published post shows it today, because all 17 are full HTML documents, which skip it. It appears on posts written in the editor.
 - **Colour classes that do nothing.** Tailwind classes such as `bg-primary/10` and `bg-surface-2` produce no CSS here, so some intended tints are missing across the site.

@@ -55,10 +55,10 @@ export async function LatestPostsSection({ config }: { config?: SanitySiteConfig
                   <span className="flex items-center gap-1"><Calendar className="w-3 h-3"/> {formatDate(post.publishedAt)}</span>
                   <span className="flex items-center gap-1"><Clock className="w-3 h-3"/> {post.readTime || 5} min read</span>
                 </div>
-                <h3 className="text-xl font-bold mb-3 group-hover:text-primary transition-colors line-clamp-2">
+                <h3 className="text-xl font-bold mb-3 group-hover:text-primary transition-colors line-clamp-2" title={post.title}>
                   {post.title}
                 </h3>
-                <p className="text-textMuted text-sm mb-6 line-clamp-3">
+                <p className="text-textMuted text-sm mb-6 line-clamp-3" title={post.excerpt}>
                   {post.excerpt}
                 </p>
                 <div className="mt-auto text-primary text-sm font-semibold flex items-center gap-1 group-hover:gap-2 transition-all">

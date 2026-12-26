@@ -5,7 +5,7 @@ import { urlForImage } from "@/sanity/lib/image";
 import { Badge } from "@/components/ui/Badge";
 import { SanityPost } from "@/lib/types";
 import { categoryColorStyle } from "@/lib/categories";
-import { cn, formatDate } from "@/lib/utils";
+import { cn, formatDate, splitTags } from "@/lib/utils";
 
 export function BlogCard({
   post,
@@ -14,6 +14,10 @@ export function BlogCard({
   post: SanityPost;
   featured?: boolean;
 }) {
+  const tags = splitTags(post.tags);
+  const visibleTags = tags.slice(0, 4);
+  const remainingTagCount = tags.length - visibleTags.length;
+
   return (
     <Link
       href={`/blog/${post.slug}`}
@@ -70,6 +74,7 @@ export function BlogCard({
         </div>
 
         <h3
+          title={post.title}
           className={cn(
             "font-editorial mt-5 text-textPrimary transition-colors group-hover:text-primary",
             featured
@@ -81,28 +86,38 @@ export function BlogCard({
         </h3>
 
         <p
+          title={post.excerpt}
           className={cn(
-            "mt-4 text-textMuted",
+            "mt-4 text-textMuted line-clamp-3",
             featured
               ? "max-w-2xl text-base leading-8 md:text-lg"
-              : "mb-6 flex-1 text-sm leading-7 line-clamp-3"
+              : "mb-6 text-sm leading-7"
           )}
         >
           {post.excerpt}
         </p>
 
         <div className={cn("flex flex-wrap gap-2", featured ? "mt-6" : "mb-6")}>
-          {post.tags?.slice(0, featured ? 4 : 3).map((tag) => (
+          {visibleTags.map((tag) => (
             <span
               key={tag}
-              className="rounded-full border border-border bg-surface px-3 py-1 text-xs text-textMuted"
+              title={tag}
+              className="max-w-full truncate rounded-full border border-border bg-surface px-3 py-1 text-xs text-textMuted"
             >
               #{tag}
             </span>
           ))}
+          {remainingTagCount > 0 && (
+            <span
+              title={tags.slice(4).join(", ")}
+              className="rounded-full border border-border bg-surface px-3 py-1 text-xs text-textMuted"
+            >
+              +{remainingTagCount}
+            </span>
+          )}
         </div>
 
-        <div className="mt-8 flex items-center gap-2 text-sm font-semibold text-primary transition-all group-hover:gap-3">
+        <div className={cn("flex items-center gap-2 text-sm font-semibold text-primary transition-all group-hover:gap-3", featured ? "mt-8" : "mt-auto pt-8")}>
           Read Article <ArrowRight className="w-4 h-4" />
         </div>
       </div>
