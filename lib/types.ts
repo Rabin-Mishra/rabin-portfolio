@@ -153,6 +153,14 @@ export interface SanitySiteConfig {
   resumeHeading?: string;
   resumeIntro?: string;
   credlyUrl?: string;
+  techStackHeading?: string;
+  techStackIntro?: string;
+  featuredProjectsHeading?: string;
+  featuredProjectsIntro?: string;
+  latestPostsHeading?: string;
+  latestPostsIntro?: string;
+  featuredPublicationsHeading?: string;
+  featuredPublicationsIntro?: string;
 }
 
 export interface SanityWorkExperience {

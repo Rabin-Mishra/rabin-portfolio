@@ -6,11 +6,12 @@ import { getLatestPosts } from "@/sanity/lib/queries";
 import { urlForImage } from "@/sanity/lib/image";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
-import { SanityPost } from "@/lib/types";
+import { pageText } from "@/lib/pageText";
+import { SanityPost, SanitySiteConfig } from "@/lib/types";
 import { categoryColorStyle } from "@/lib/categories";
 import { formatDate } from "@/lib/utils";
 
-export async function LatestPostsSection() {
+export async function LatestPostsSection({ config }: { config?: SanitySiteConfig | null }) {
   const posts = await client.fetch<Omit<SanityPost, 'body' | 'relatedPosts'>[]>(getLatestPosts(4));
 
   return (
@@ -18,9 +19,9 @@ export async function LatestPostsSection() {
       <div className="container mx-auto px-4 md:px-8">
         <div className="flex justify-between items-end mb-12">
           <div>
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Latest from the Blog</h2>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">{pageText(config, "latestPostsHeading")}</h2>
             <p className="text-textMuted max-w-2xl">
-              Insights, tutorials, and practical guides on DevOps and Cloud.
+              {pageText(config, "latestPostsIntro")}
             </p>
           </div>
         </div>

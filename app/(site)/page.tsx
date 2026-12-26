@@ -30,10 +30,10 @@ export default async function HomePage() {
     <>
       <HeroSection config={config} resumeUrl={config?.resumeFileUrl} />
       <StatsBar stats={config?.stats} />
-      <TechStackSection skills={skills} />
-      <FeaturedProjectsSection />
-      <LatestPostsSection />
-      <PublicationsSection />
+      <TechStackSection skills={skills} config={config} />
+      <FeaturedProjectsSection config={config} />
+      <LatestPostsSection config={config} />
+      <PublicationsSection config={config} />
     </>
   );
 }

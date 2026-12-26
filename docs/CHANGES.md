@@ -72,6 +72,15 @@ To test it, publish a small edit and check the attempts log: `200` is right, `40
 - `next` 15.2.8 to **15.5.31** (same major version). `npm audit` reported critical advisories, including remote code execution in the image optimiser.
 - `@sanity/preview-url-secret` 1.6.21 is now a direct dependency. It was already installed through `next-sanity`.
 
+### Follow-up: the remaining text and the untested behaviours
+
+Updated with every commit. All new fields are optional, live in **Site Configuration** and fall back to the current text.
+
+| Commit | Change | Verified by |
+|---|---|---|
+| Home page headings | *Home page* group: heading and intro for Technologies, Featured projects, Latest posts and Featured publications | Type-check, lint, build; page text identical to before |
+<!-- follow-up-end -->
+
 ## Decisions
 
 - **Education logos were not static files.** They already came from Sanity (`institutionLogo`), so I kept that field instead of adding a second one. No static fallback was needed.

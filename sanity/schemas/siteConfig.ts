@@ -1,5 +1,6 @@
 import { defineField, defineType } from "sanity";
 import { ABOUT_DEFAULTS } from "../../lib/constants";
+import { PAGE_TEXT_DEFAULTS } from "../../lib/pageText";
 
 export default defineType({
   name: "siteConfig",
@@ -17,6 +18,12 @@ export default defineType({
     { name: "seo", title: "SEO & sharing" },
   ],
   fieldsets: [
+    {
+      name: "homeHeadings",
+      title: "Section headings and intros",
+      description: "All optional. The text shown in grey is used while a field is empty.",
+      options: { collapsible: true, collapsed: false },
+    },
     {
       name: "aboutHeadings",
       title: "Section headings and intros",
@@ -285,6 +292,74 @@ export default defineType({
       group: "about",
       placeholder: ABOUT_DEFAULTS.credlyUrl,
       description: "Used on the About page and on the author card under blog posts.",
+    }),
+    defineField({
+      name: "techStackHeading",
+      title: "Technologies heading",
+      type: "string",
+      group: "home",
+      fieldset: "homeHeadings",
+      placeholder: PAGE_TEXT_DEFAULTS.techStackHeading,
+    }),
+    defineField({
+      name: "techStackIntro",
+      title: "Technologies intro",
+      type: "text",
+      rows: 3,
+      group: "home",
+      fieldset: "homeHeadings",
+      placeholder: PAGE_TEXT_DEFAULTS.techStackIntro,
+    }),
+    defineField({
+      name: "featuredProjectsHeading",
+      title: "Featured projects heading",
+      type: "string",
+      group: "home",
+      fieldset: "homeHeadings",
+      placeholder: PAGE_TEXT_DEFAULTS.featuredProjectsHeading,
+    }),
+    defineField({
+      name: "featuredProjectsIntro",
+      title: "Featured projects intro",
+      type: "text",
+      rows: 3,
+      group: "home",
+      fieldset: "homeHeadings",
+      placeholder: PAGE_TEXT_DEFAULTS.featuredProjectsIntro,
+    }),
+    defineField({
+      name: "latestPostsHeading",
+      title: "Latest posts heading",
+      type: "string",
+      group: "home",
+      fieldset: "homeHeadings",
+      placeholder: PAGE_TEXT_DEFAULTS.latestPostsHeading,
+    }),
+    defineField({
+      name: "latestPostsIntro",
+      title: "Latest posts intro",
+      type: "text",
+      rows: 3,
+      group: "home",
+      fieldset: "homeHeadings",
+      placeholder: PAGE_TEXT_DEFAULTS.latestPostsIntro,
+    }),
+    defineField({
+      name: "featuredPublicationsHeading",
+      title: "Featured publications heading",
+      type: "string",
+      group: "home",
+      fieldset: "homeHeadings",
+      placeholder: PAGE_TEXT_DEFAULTS.featuredPublicationsHeading,
+    }),
+    defineField({
+      name: "featuredPublicationsIntro",
+      title: "Featured publications intro",
+      type: "text",
+      rows: 3,
+      group: "home",
+      fieldset: "homeHeadings",
+      placeholder: PAGE_TEXT_DEFAULTS.featuredPublicationsIntro,
     }),
   ],
 });

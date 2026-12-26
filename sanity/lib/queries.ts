@@ -222,7 +222,15 @@ export const getSiteConfig = groq`
     certificationsIntro,
     resumeHeading,
     resumeIntro,
-    credlyUrl
+    credlyUrl,
+    techStackHeading,
+    techStackIntro,
+    featuredProjectsHeading,
+    featuredProjectsIntro,
+    latestPostsHeading,
+    latestPostsIntro,
+    featuredPublicationsHeading,
+    featuredPublicationsIntro
   }
 `;
 
